@@ -14,24 +14,6 @@
     });
   });
 
-  /* 2b. Lightweight Contact Sheet <-> Credits Hover Sync */
-  const filmFrames = Array.from(document.querySelectorAll(".film-frame"));
-  const creditRows = Array.from(document.querySelectorAll(".credit-row"));
-
-  function highlightMember(key) {
-    filmFrames.forEach((el) => el.classList.toggle("is-highlighted", el.dataset.member === key));
-    creditRows.forEach((el) => el.classList.toggle("is-highlighted", el.dataset.member === key));
-  }
-
-  [...filmFrames, ...creditRows].forEach((el) => {
-    const key = el.dataset.member;
-    if (!key) return;
-    el.addEventListener("mouseenter", () => highlightMember(key));
-    el.addEventListener("focusin", () => highlightMember(key));
-    el.addEventListener("mouseleave", () => highlightMember(null));
-    el.addEventListener("focusout", () => highlightMember(null));
-  });
-
   /* 3. Physical VHS Back Cover + Playable VCR Chapter Deck */
   const tapes = {
     fidescore: {

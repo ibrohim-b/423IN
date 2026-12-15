@@ -546,206 +546,156 @@ main {
   border-color: var(--gold);
 }
 
-/* ---------- 35mm Contact Sheet + Gatefold Credits ---------- */
-.contact-sheet {
-  border: 1px solid var(--line-bright);
-  background: #070706;
-  margin-bottom: 1.5rem;
-}
-
-.film-sprockets {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.48rem 1rem;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  color: var(--gold);
-  background:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 18px,
-      #1a1916 18px 28px,
-      transparent 28px 46px
-    );
-  border-bottom: 1px solid var(--line);
-}
-
-.film-sprockets span {
-  background: #070706;
-  padding: 0 0.4rem;
-}
-
-.film-sprockets-bottom {
-  border-bottom: none;
-  border-top: 1px solid var(--line);
-  justify-content: space-around;
-  color: var(--muted);
-}
-
-.film-frames {
+/* ---------- Single-Row 3.5" Floppy Diskette Crew Grid ---------- */
+.diskette-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line);
+  gap: 1.15rem;
 }
 
-.film-frame {
+.disk-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0.85rem;
   display: flex;
   flex-direction: column;
-  text-decoration: none;
-  background: #0b0b0a;
-  padding: 0.65rem;
-  transition: background-color 0.2s ease;
+  gap: 0.9rem;
+  transition: border-color 0.2s ease;
 }
 
-.film-frame:hover,
-.film-frame:focus-visible,
-.film-frame.is-highlighted {
-  background: #151411;
-  outline: none;
+.disk-card:hover {
+  border-color: var(--line-bright);
 }
 
-.frame-edge {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  margin-bottom: 0.45rem;
+.disk-card-onboarding {
+  border-style: dashed;
 }
 
-.frame-num {
-  color: var(--red);
-  font-weight: 700;
-}
-
-.frame-tag {
-  color: var(--muted);
-}
-
-.tag-gold {
-  color: var(--gold);
-  font-weight: 700;
-}
-
-.frame-photo {
+.disk-visual {
   position: relative;
-  aspect-ratio: 4 / 4.4;
-  background: #050504;
-  border: 1px solid #24221e;
-  overflow: hidden;
-  margin-bottom: 0.55rem;
+  width: 100%;
+  aspect-ratio: 1 / 1.02;
 }
 
-.frame-photo img {
+.disk-shell-img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  transition: transform 0.25s ease;
+}
+
+.disk-card:hover .disk-shell-img {
+  transform: translateY(-3px);
+}
+
+/* Portrait + Callsign sitting cleanly inside the floppy's dark recessed label */
+.disk-sticker-overlay {
+  position: absolute;
+  top: 51%;
+  left: 16%;
+  right: 16%;
+  height: 29%;
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: center;
+  pointer-events: none;
+  transition: transform 0.25s ease;
+}
+
+.disk-card:hover .disk-sticker-overlay {
+  transform: translateY(-3px);
+}
+
+.sticker-portrait {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--line-bright);
+  background: #080807;
+  overflow: hidden;
+}
+
+.sticker-portrait img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  filter: grayscale(85%) contrast(1.08);
-  transition: filter 0.25s ease, transform 0.35s ease;
 }
 
-.film-frame:hover .frame-photo img,
-.film-frame:focus-visible .frame-photo img,
-.film-frame.is-highlighted .frame-photo img {
-  filter: grayscale(0%) contrast(1.04);
-  transform: scale(1.02);
-}
-
-.frame-caption {
+.sticker-meta {
+  min-width: 0;
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.4rem;
+  flex-direction: column;
+  gap: 0.12rem;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  line-height: 1.15;
 }
 
-.frame-caption strong {
-  color: var(--paper);
-}
-
-.frame-caption span {
-  color: var(--muted);
-  font-size: 0.62rem;
-}
-
-/* Gatefold Credits List */
-.gatefold-credits {
-  border: 1px solid var(--line);
-  background: var(--surface);
-}
-
-.credit-row {
-  display: grid;
-  grid-template-columns: 56px 1.05fr 1.65fr auto;
-  gap: 1rem 1.5rem;
-  align-items: center;
-  padding: 1.05rem 1.25rem;
-  border-bottom: 1px solid var(--line);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.credit-row:last-child {
-  border-bottom: none;
-}
-
-.credit-row:hover,
-.credit-row.is-highlighted {
-  background: var(--surface-2);
-}
-
-.credit-num {
-  font-family: var(--mono);
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--red);
-}
-
-.credit-row:hover .credit-num,
-.credit-row.is-highlighted .credit-num {
+.sticker-code {
+  font-size: 0.56rem;
   color: var(--gold);
-}
-
-.credit-person h3 {
-  margin: 0 0 0.15rem;
-  font-size: 1.08rem;
   font-weight: 700;
 }
 
-.credit-role {
-  display: block;
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  color: var(--gold);
-}
-
-.credit-bio {
-  margin: 0;
-  font-size: 0.86rem;
-  color: var(--muted);
-}
-
-.credit-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.45rem;
-}
-
-.credit-links a {
-  font-family: var(--mono);
+.sticker-meta strong {
   font-size: 0.72rem;
   color: var(--paper);
-  border: 1px solid var(--line-bright);
-  padding: 0.3rem 0.6rem;
-  text-decoration: none;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.credit-links a:hover {
+.sticker-meta span:last-child {
+  font-size: 0.55rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.disk-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.disk-details h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.06rem;
+  font-weight: 700;
+}
+
+.disk-role {
+  margin: 0 0 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--gold);
+}
+
+.disk-bio {
+  margin: 0 0 0.9rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.48;
+  flex: 1;
+}
+
+.disk-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.disk-links a {
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  color: var(--paper);
+  border: 1px solid var(--line-bright);
+  padding: 0.24rem 0.5rem;
+  text-decoration: none;
+}
+
+.disk-links a:hover {
   border-color: var(--gold);
   color: var(--gold);
 }
@@ -1281,19 +1231,8 @@ main {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .film-frames {
+  .diskette-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .credit-row {
-    grid-template-columns: 48px minmax(0, 1fr);
-    gap: 0.5rem 1rem;
-  }
-
-  .credit-bio,
-  .credit-links {
-    grid-column: 2;
-    justify-content: flex-start;
   }
 }
 
@@ -1319,7 +1258,7 @@ main {
     display: none;
   }
 
-  .film-frames,
+  .diskette-row,
   .vcr-chapters {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1331,7 +1270,8 @@ main {
   }
 
   .cassette-img,
-  .frame-photo img,
+  .disk-shell-img,
+  .disk-sticker-overlay,
   .reel-spin {
     transition: none;
     animation: none !important;
