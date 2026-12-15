@@ -209,6 +209,12 @@ main {
   margin-bottom: 1.75rem;
 }
 
+.hero-logo-svg {
+  width: min(370px, 100%);
+  height: auto;
+  display: block;
+}
+
 .hero-kicker {
   display: inline-block;
   font-family: var(--mono);
@@ -217,12 +223,6 @@ main {
   letter-spacing: 0.08em;
   color: var(--gold);
   margin-bottom: 0.65rem;
-}
-
-.hero-logo-svg {
-  width: min(370px, 100%);
-  height: auto;
-  display: block;
 }
 
 .hero-title {
@@ -373,7 +373,7 @@ main {
   color: var(--muted);
 }
 
-/* ---------- Pull-Out VHS Tape Holders ---------- */
+/* ---------- Pull-Out VHS Tape Holders (Projects) ---------- */
 .tape-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -398,7 +398,7 @@ main {
 .vhs-holder {
   position: relative;
   width: 210px;
-  padding-top: 94px; /* Vertical clearance for sliding cassette */
+  padding-top: 94px;
   margin: 0 auto;
   cursor: pointer;
   outline: none;
@@ -546,7 +546,7 @@ main {
   border-color: var(--gold);
 }
 
-/* ---------- 4-Member Portrait Grid ---------- */
+/* ---------- Vinyl LP Sleeves + Sliding Discs (Team Members) ---------- */
 .member-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -556,8 +556,10 @@ main {
 .member-card {
   border: 1px solid var(--line);
   background: var(--surface);
+  padding: 0.9rem;
   display: flex;
   flex-direction: column;
+  gap: 1rem;
   transition: border-color 0.2s ease;
 }
 
@@ -569,16 +571,62 @@ main {
   border-style: dashed;
 }
 
-.member-bar {
+/* Physical LP Jacket + Sliding Vinyl Disc */
+.vinyl-sleeve-holder {
+  position: relative;
+  width: 100%;
+  padding-right: 48px;
+  cursor: pointer;
+  outline: none;
+}
+
+.vinyl-disc-slot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: calc(100% - 48px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.vinyl-disc-img {
+  width: 96%;
+  height: 96%;
+  margin: 2%;
+  object-fit: contain;
+  transform: translateX(18px) rotate(0deg);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.75));
+}
+
+.vinyl-sleeve-holder:hover .vinyl-disc-img,
+.vinyl-sleeve-holder:focus-visible .vinyl-disc-img,
+.vinyl-sleeve-holder.is-pulled .vinyl-disc-img,
+.member-card:hover .vinyl-disc-img {
+  transform: translateX(50px) rotate(32deg);
+}
+
+.lp-cover {
+  position: relative;
+  z-index: 2;
+  background: #100f0d;
+  border: 1px solid #2e2b25;
+  box-shadow: 8px 12px 24px rgba(0, 0, 0, 0.78);
+  display: flex;
+  flex-direction: column;
+}
+
+.lp-cover-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.5rem 0.85rem;
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--line);
+  padding: 0.38rem 0.55rem;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.62rem;
   color: var(--muted);
+  border-bottom: 1px solid #22201c;
 }
 
 .tag-onboarding {
@@ -586,51 +634,83 @@ main {
   font-weight: 700;
 }
 
-.member-photo {
-  position: relative;
+.lp-cover-photo {
   aspect-ratio: 1;
   background: #080807;
-  border-bottom: 1px solid var(--line);
   overflow: hidden;
 }
 
-.member-photo img {
+.lp-cover-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  filter: contrast(1.06) saturate(0.85);
-  transition: filter 0.25s ease, transform 0.35s ease;
+  filter: contrast(1.06) saturate(0.82);
+  transition: filter 0.25s ease;
 }
 
-.member-card:hover .member-photo img {
-  filter: contrast(1.04) saturate(1.05);
-  transform: scale(1.02);
+.member-card:hover .lp-cover-photo img {
+  filter: contrast(1.04) saturate(1.04);
+}
+
+.lp-cover-stripes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  padding: 4px 0;
+  background: #0c0c0b;
+}
+
+.lp-cover-stripes span {
+  height: 3px;
+  display: block;
+}
+
+.lp-cover-stripes span:nth-child(1) { background: var(--red); }
+.lp-cover-stripes span:nth-child(2) { background: var(--orange); }
+.lp-cover-stripes span:nth-child(3) { background: var(--gold); }
+
+.lp-cover-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.38rem 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  border-top: 1px solid #22201c;
+}
+
+.lp-cover-foot strong {
+  color: var(--paper);
+  letter-spacing: 0.04em;
+}
+
+.lp-cover-foot span {
+  color: var(--gold);
 }
 
 .member-body {
-  padding: 1.05rem 1rem 1.15rem;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
 .member-body h3 {
-  margin: 0 0 0.25rem;
-  font-size: 1.12rem;
+  margin: 0 0 0.2rem;
+  font-size: 1.08rem;
   font-weight: 700;
 }
 
 .member-role {
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.65rem;
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: var(--gold);
 }
 
 .member-bio {
-  margin: 0 0 1rem;
-  font-size: 0.84rem;
+  margin: 0 0 0.95rem;
+  font-size: 0.83rem;
   color: var(--muted);
   flex: 1;
 }
@@ -638,15 +718,15 @@ main {
 .member-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .member-links a {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   color: var(--paper);
   border: 1px solid var(--line-bright);
-  padding: 0.28rem 0.55rem;
+  padding: 0.25rem 0.5rem;
   text-decoration: none;
 }
 
@@ -857,7 +937,6 @@ main {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
 }
 
-/* Left: Physical VHS Slipcase Back Cover */
 .vhs-back-cover {
   background: #100f0d;
   border-right: 1px solid var(--line-bright);
@@ -913,7 +992,6 @@ main {
   height: auto;
 }
 
-/* Subtle rotating spool markers aligned with cassette hubs */
 .reel-spin {
   position: absolute;
   top: 43%;
@@ -1029,7 +1107,6 @@ main {
   letter-spacing: 0.08em;
 }
 
-/* Right: Playable 80s VCR Chapter Deck */
 .vcr-deck {
   padding: 1.25rem;
   background: var(--surface);
@@ -1228,6 +1305,7 @@ main {
   }
 
   .cassette-img,
+  .vinyl-disc-img,
   .reel-spin {
     transition: none;
     animation: none !important;

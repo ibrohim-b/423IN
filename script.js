@@ -7,8 +7,8 @@
     grainBtn.setAttribute("aria-pressed", String(!off));
   });
 
-  /* 2. Touch / Click Pull-Out VHS Tape Holders */
-  document.querySelectorAll(".vhs-holder").forEach((holder) => {
+  /* 2. Touch / Click Pull-Out VHS & Vinyl Holders */
+  document.querySelectorAll(".vhs-holder, .vinyl-sleeve-holder").forEach((holder) => {
     holder.addEventListener("click", () => {
       holder.classList.toggle("is-pulled");
     });
