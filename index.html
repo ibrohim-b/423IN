@@ -225,148 +225,151 @@
       </div>
     </section>
 
-    <!-- SECTION 02: INTERACTIVE LP CRATE + LIVE SPINNING TURNTABLE FOR TEAM MEMBERS -->
+    <!-- SECTION 02: 35MM CONTACT SHEET + LP GATEFOLD CREDITS -->
     <section class="section" id="crew" aria-labelledby="crew-title">
       <div class="wrap">
         <div class="sec-bar">
           <div>
-            <span class="sec-num">02 // THE TEAM — VINYL PRESSINGS</span>
-            <h2 id="crew-title">Pick a Record</h2>
+            <span class="sec-num">02 // THE TEAM — SIDE B CREDITS</span>
+            <h2 id="crew-title">Members</h2>
           </div>
-          <p class="sec-note">Select any member sleeve in the crate to drop their pressing onto the turntable.</p>
+          <p class="sec-note">35mm contact sheet &amp; gatefold liner credits.</p>
         </div>
 
-        <div class="turntable-studio">
-          <!-- Left: 2x2 LP Sleeve Crate -->
-          <div class="lp-crate" role="tablist" aria-label="Team member vinyl records">
-            <button type="button" class="crate-sleeve is-selected" data-member="ibrohim" role="tab" aria-selected="true">
-              <div class="crate-disc-peek" aria-hidden="true">
-                <img src="assets/vinyl-disc.png" alt="" />
-              </div>
-              <div class="crate-jacket">
-                <div class="crate-head">
-                  <span>LP-01</span>
-                  <span>TASHKENT</span>
-                </div>
-                <div class="crate-photo">
-                  <img src="assets/member-ibrohim.png" alt="Ibrohim Bahritidinov" />
-                </div>
-                <div class="crate-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
-                <div class="crate-foot">
-                  <strong>IBROHIM</strong>
-                  <span>DEVOPS / BACKEND</span>
-                </div>
-              </div>
-            </button>
-
-            <button type="button" class="crate-sleeve" data-member="imamatdin" role="tab" aria-selected="false">
-              <div class="crate-disc-peek" aria-hidden="true">
-                <img src="assets/vinyl-disc.png" alt="" />
-              </div>
-              <div class="crate-jacket">
-                <div class="crate-head">
-                  <span>LP-02</span>
-                  <span>NUKUS</span>
-                </div>
-                <div class="crate-photo">
-                  <img src="assets/member-imamatdin.png" alt="Imamatdin Sultaniyazov" />
-                </div>
-                <div class="crate-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
-                <div class="crate-foot">
-                  <strong>IMAMATDIN</strong>
-                  <span>AI / FULL-STACK</span>
-                </div>
-              </div>
-            </button>
-
-            <button type="button" class="crate-sleeve" data-member="amirkhon" role="tab" aria-selected="false">
-              <div class="crate-disc-peek" aria-hidden="true">
-                <img src="assets/vinyl-disc.png" alt="" />
-              </div>
-              <div class="crate-jacket">
-                <div class="crate-head">
-                  <span>LP-03</span>
-                  <span>KHUJAND</span>
-                </div>
-                <div class="crate-photo">
-                  <img src="assets/member-amirkhon.png" alt="Amirkhon Abdunabiev" />
-                </div>
-                <div class="crate-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
-                <div class="crate-foot">
-                  <strong>AMIRKHON</strong>
-                  <span>AI / PRODUCT</span>
-                </div>
-              </div>
-            </button>
-
-            <button type="button" class="crate-sleeve crate-onboarding" data-member="anna" role="tab" aria-selected="false">
-              <div class="crate-disc-peek" aria-hidden="true">
-                <img src="assets/vinyl-disc.png" alt="" />
-              </div>
-              <div class="crate-jacket">
-                <div class="crate-head">
-                  <span>LP-04</span>
-                  <span class="tag-onboarding">JOINING</span>
-                </div>
-                <div class="crate-photo">
-                  <img src="assets/member-anna.jpg" alt="Anna Napriyenko" />
-                </div>
-                <div class="crate-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
-                <div class="crate-foot">
-                  <strong>ANNA</strong>
-                  <span>CS / PM</span>
-                </div>
-              </div>
-            </button>
+        <!-- 35mm Film Contact Sheet -->
+        <div class="contact-sheet" aria-label="Team 35mm contact sheet">
+          <div class="film-sprockets" aria-hidden="true">
+            <span>KODAK 423 // SAFETY FILM 5063</span>
+            <span>TASHKENT &middot; NUKUS &middot; KHUJAND &middot; ASTANA</span>
           </div>
 
-          <!-- Right: Live Spinning Turntable & Member Liner Notes -->
-          <div class="turntable-stage is-spinning" id="memberTurntable">
-            <div class="stage-top-bar">
-              <div class="stage-status">
-                <span class="stage-led" aria-hidden="true"></span>
-                <span id="tt-status">SPINNING // 33&#8531; RPM</span>
+          <div class="film-frames">
+            <a href="#member-ibrohim" class="film-frame" data-member="ibrohim">
+              <div class="frame-edge">
+                <span class="frame-num">35A</span>
+                <span class="frame-tag">TASHKENT</span>
               </div>
-              <div class="stage-controls">
-                <button type="button" class="tt-btn" id="tt-prev" title="Previous member record">&#9664;</button>
-                <button type="button" class="tt-btn tt-btn-main" id="tt-spin">LIFT ARM</button>
-                <button type="button" class="tt-btn" id="tt-next" title="Next member record">&#9654;</button>
+              <div class="frame-photo">
+                <img src="assets/member-ibrohim.png" alt="Portrait of Ibrohim Bahritidinov" />
               </div>
+              <div class="frame-caption">
+                <strong>IBROHIM B.</strong>
+                <span>DEVOPS / BACKEND</span>
+              </div>
+            </a>
+
+            <a href="#member-imamatdin" class="film-frame" data-member="imamatdin">
+              <div class="frame-edge">
+                <span class="frame-num">36A</span>
+                <span class="frame-tag">NUKUS</span>
+              </div>
+              <div class="frame-photo">
+                <img src="assets/member-imamatdin.png" alt="Portrait of Imamatdin Sultaniyazov" />
+              </div>
+              <div class="frame-caption">
+                <strong>IMAMATDIN S.</strong>
+                <span>AI / FULL-STACK</span>
+              </div>
+            </a>
+
+            <a href="#member-amirkhon" class="film-frame" data-member="amirkhon">
+              <div class="frame-edge">
+                <span class="frame-num">37A</span>
+                <span class="frame-tag">KHUJAND / MUC</span>
+              </div>
+              <div class="frame-photo">
+                <img src="assets/member-amirkhon.png" alt="Portrait of Amirkhon Abdunabiev" />
+              </div>
+              <div class="frame-caption">
+                <strong>AMIRKHON A.</strong>
+                <span>AI / PRODUCT</span>
+              </div>
+            </a>
+
+            <a href="#member-anna" class="film-frame frame-onboarding" data-member="anna">
+              <div class="frame-edge">
+                <span class="frame-num">38A</span>
+                <span class="frame-tag tag-gold">JOINING</span>
+              </div>
+              <div class="frame-photo">
+                <img src="assets/member-anna.jpg" alt="Portrait of Anna Napriyenko" />
+              </div>
+              <div class="frame-caption">
+                <strong>ANNA N.</strong>
+                <span>CS / PM</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="film-sprockets film-sprockets-bottom" aria-hidden="true">
+            <span>&#9632; 35A</span>
+            <span>&#9632; 36A</span>
+            <span>&#9632; 37A</span>
+            <span>&#9632; 38A</span>
+          </div>
+        </div>
+
+        <!-- Gatefold Credits Sheet -->
+        <div class="gatefold-credits">
+          <div class="credit-row" id="member-ibrohim" data-member="ibrohim">
+            <span class="credit-num">35A</span>
+            <div class="credit-person">
+              <h3>Ibrohim Bahritidinov</h3>
+              <span class="credit-role">DevOps, Infrastructure, Backend</span>
             </div>
+            <p class="credit-bio">
+              CS @ INHA Tashkent &amp; FIRST Global Tajikistan Team Lead. Builds Go/Python/Rust backends, self-hosted Docker/Caddy infrastructure, and deterministic MILP optimization engines.
+            </p>
+            <div class="credit-links">
+              <a href="https://ibrohim.work" target="_blank" rel="noopener">ibrohim.work &#8599;</a>
+              <a href="https://github.com/ibrohim-b" target="_blank" rel="noopener">GitHub &#8599;</a>
+              <a href="https://www.linkedin.com/in/bahritidinov-ibrohim/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+            </div>
+          </div>
 
-            <div class="stage-deck">
-              <!-- Turntable Platter with Member Portrait Inside the Vinyl Center Label -->
-              <div class="platter-assembly">
-                <div class="strobe-platter">
-                  <div class="spinning-record">
-                    <img class="record-grooves" src="assets/vinyl-disc.png" alt="" />
-                    <div class="center-portrait-badge">
-                      <img id="tt-portrait" src="assets/member-ibrohim.png" alt="Active member portrait" />
-                    </div>
-                  </div>
-                </div>
-                <svg class="stage-tonearm" viewBox="0 0 110 190" aria-hidden="true">
-                  <rect x="64" y="12" width="32" height="32" fill="#191815" stroke="#454139" stroke-width="2" />
-                  <circle cx="80" cy="28" r="8" fill="#f0b82e" />
-                  <path d="M80 28 L72 134 L42 164" fill="none" stroke="#f2ede2" stroke-width="5" stroke-linecap="square" />
-                  <rect x="33" y="157" width="14" height="20" fill="#df3624" transform="rotate(40 40 167)" />
-                </svg>
-              </div>
+          <div class="credit-row" id="member-imamatdin" data-member="imamatdin">
+            <span class="credit-num">36A</span>
+            <div class="credit-person">
+              <h3>Imamatdin Sultaniyazov</h3>
+              <span class="credit-role">AI, Full-Stack</span>
+            </div>
+            <p class="credit-bio">
+              AI &amp; systems researcher building deep RL cooling optimization, autonomous red/blue pentesting platforms, satellite ML pipelines for the Aral Sea, and full-stack tooling.
+            </p>
+            <div class="credit-links">
+              <a href="https://imamatdin.com" target="_blank" rel="noopener">imamatdin.com &#8599;</a>
+              <a href="https://github.com/Imamatdin" target="_blank" rel="noopener">GitHub &#8599;</a>
+              <a href="https://x.com/Imamatdin_S" target="_blank" rel="noopener">X &#8599;</a>
+            </div>
+          </div>
 
-              <!-- Member Liner Notes -->
-              <div class="liner-notes">
-                <div class="liner-meta">
-                  <span id="tt-cat" class="liner-cat">CAT. 423-01</span>
-                  <span id="tt-city" class="liner-city">TASHKENT, UZ</span>
-                </div>
-                <h3 id="tt-name">Ibrohim Bahritidinov</h3>
-                <p id="tt-role" class="liner-role">DevOps, Infrastructure, Backend</p>
-                <p id="tt-bio" class="liner-bio"></p>
+          <div class="credit-row" id="member-amirkhon" data-member="amirkhon">
+            <span class="credit-num">37A</span>
+            <div class="credit-person">
+              <h3>Amirkhon Abdunabiev</h3>
+              <span class="credit-role">AI, Product, Design &amp; Pitch</span>
+            </div>
+            <p class="credit-bio">
+              AI engineer &amp; GDG Build with AI speaker. Leads multi-agent architecture, knowledge ontologies, product direction, and stage pitches for FidesCore &amp; Lagrange Rx.
+            </p>
+            <div class="credit-links">
+              <a href="https://amirkhon.blog" target="_blank" rel="noopener">amirkhon.blog &#8599;</a>
+              <a href="https://github.com/itsamirkhon" target="_blank" rel="noopener">GitHub &#8599;</a>
+              <a href="https://www.linkedin.com/in/amirkhon-abdunabiev" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+            </div>
+          </div>
 
-                <ul class="liner-tracks" id="tt-tracks" aria-label="Member specialties"></ul>
-
-                <div class="liner-links" id="tt-links"></div>
-              </div>
+          <div class="credit-row" id="member-anna" data-member="anna">
+            <span class="credit-num">38A</span>
+            <div class="credit-person">
+              <h3>Anna Napriyenko</h3>
+              <span class="credit-role">CS &middot; Project Management (Joining)</span>
+            </div>
+            <p class="credit-bio">
+              Astana-based CS student (Nazarbayev Intellectual Schools, Stanford Pre-Collegiate Organizational Leadership, TKS Innovation Scholar &amp; PM). Joining 423IN for upcoming sprints.
+            </p>
+            <div class="credit-links">
+              <a href="https://www.linkedin.com/in/napriyenko-anna" target="_blank" rel="noopener">LinkedIn &#8599;</a>
             </div>
           </div>
         </div>
