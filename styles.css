@@ -571,21 +571,49 @@ main {
   border-style: dashed;
 }
 
+.disk-drive-bay {
+  position: relative;
+  padding-top: 12px;
+}
+
 .disk-visual {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1.02;
+  overflow: hidden;
+  z-index: 1;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), filter 0.36s ease;
+}
+
+.disk-card:hover .disk-visual,
+.disk-card:focus-within .disk-visual {
+  transform: translateY(-13px);
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.8));
 }
 
 .disk-shell-img {
   width: 100%;
   height: 100%;
   object-fit: fill;
-  transition: transform 0.25s ease;
 }
 
-.disk-card:hover .disk-shell-img {
-  transform: translateY(-3px);
+.disk-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(242, 237, 226, 0.14) 48%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+}
+
+.disk-card:hover .disk-sheen,
+.disk-card:focus-within .disk-sheen {
+  transform: translateX(120%);
 }
 
 /* Portrait + Callsign sitting cleanly inside the floppy's dark recessed label */
@@ -600,11 +628,71 @@ main {
   gap: 0.5rem;
   align-items: center;
   pointer-events: none;
-  transition: transform 0.25s ease;
 }
 
-.disk-card:hover .disk-sticker-overlay {
-  transform: translateY(-3px);
+.drive-bezel {
+  position: relative;
+  z-index: 3;
+  margin-top: 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.55rem;
+  background: #0a0a09;
+  border: 1px solid var(--line-bright);
+  border-top: 2px solid #040403;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+}
+
+.drive-path {
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.disk-card:hover .drive-path,
+.disk-card:focus-within .drive-path {
+  color: var(--gold);
+}
+
+.drive-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.drive-led {
+  width: 7px;
+  height: 7px;
+  background: #2b2924;
+  border: 1px solid #454139;
+  display: inline-block;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.disk-card:hover .drive-led,
+.disk-card:focus-within .drive-led {
+  background: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+.drive-eject-btn {
+  padding: 0.08rem 0.35rem;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.58rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.disk-card:hover .drive-eject-btn,
+.disk-card:focus-within .drive-eject-btn {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--paper);
 }
 
 .sticker-portrait {
@@ -959,7 +1047,7 @@ main {
 
 .reel-spin {
   position: absolute;
-  top: 43%;
+  top: 45%;
   width: 34px;
   height: 34px;
   border: 2px dashed rgba(240, 184, 46, 0.55);
@@ -969,8 +1057,8 @@ main {
   transition: opacity 0.2s ease;
 }
 
-.reel-left { left: calc(50% - 69px); }
-.reel-right { left: calc(50% + 35px); }
+.reel-left { left: calc(50% - 74px); }
+.reel-right { left: calc(50% + 40px); }
 
 .tape-dialog.is-playing .reel-spin {
   opacity: 1;
@@ -1270,8 +1358,8 @@ main {
   }
 
   .cassette-img,
-  .disk-shell-img,
-  .disk-sticker-overlay,
+  .disk-visual,
+  .disk-sheen,
   .reel-spin {
     transition: none;
     animation: none !important;
