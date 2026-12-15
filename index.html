@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="423IN — Hackathon team portfolio &amp; project archive. Four engineers from Central Asia building AI, DevOps, and full-stack systems in 48-hour sprints." />
+  <title>423IN — Team Portfolio &amp; VHS Archive</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0b'/%3E%3Crect x='8' y='14' width='48' height='8' fill='%23df3624'/%3E%3Crect x='8' y='24' width='48' height='8' fill='%23ef7618'/%3E%3Crect x='8' y='34' width='48' height='8' fill='%23f0b82e'/%3E%3Crect x='8' y='46' width='48' height='6' fill='%23f2ede2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#tapes">Skip to projects</a>
+
+  <!-- Minimal Hairline Header -->
+  <header class="header" role="banner">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="423IN home">
+        <svg class="brand-svg" viewBox="0 0 112 36" aria-hidden="true">
+          <rect x="0" y="3" width="22" height="8" fill="#df3624" />
+          <rect x="0" y="14" width="22" height="8" fill="#ef7618" />
+          <rect x="0" y="25" width="22" height="8" fill="#f0b82e" />
+          <text x="30" y="27" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="24" letter-spacing="-1" fill="#f2ede2">423</text>
+          <rect x="78" y="6" width="32" height="24" fill="#f2ede2" />
+          <text x="94" y="24" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-weight="700" font-size="15" fill="#0c0c0b">IN</text>
+        </svg>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#tapes">PROJECTS</a>
+        <a href="#crew">TEAM</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+
+      <div class="header-meta">
+        <button type="button" class="scan-toggle" id="toggle-grain" aria-pressed="true">GRAIN: ON</button>
+        <span class="rec-tag"><i aria-hidden="true"></i> PORTFOLIO // 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: CLEAR TEAM PORTFOLIO & ARCHIVE -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-main">
+          <!-- Simple, Original 80s 423IN Code Logo -->
+          <div class="hero-logo-block">
+            <svg
+              class="hero-logo-svg"
+              viewBox="0 0 420 112"
+              role="img"
+              aria-label="423IN 1980s geometric logo with red, orange, and gold tape stripes"
+            >
+              <rect x="0" y="10" width="84" height="26" fill="#df3624" />
+              <rect x="0" y="42" width="84" height="26" fill="#ef7618" />
+              <rect x="0" y="74" width="84" height="26" fill="#f0b82e" />
+
+              <text
+                x="100"
+                y="96"
+                font-family="'Space Grotesk', 'Helvetica Neue', sans-serif"
+                font-weight="700"
+                font-size="108"
+                letter-spacing="-5"
+                fill="#f2ede2"
+              >423</text>
+
+              <rect x="302" y="12" width="112" height="88" fill="#f2ede2" />
+              <text
+                x="358"
+                y="79"
+                text-anchor="middle"
+                font-family="'IBM Plex Mono', monospace"
+                font-weight="700"
+                font-size="60"
+                letter-spacing="-2"
+                fill="#0c0c0b"
+              >IN</text>
+              <rect x="302" y="12" width="14" height="14" fill="#df3624" />
+            </svg>
+          </div>
+
+          <span class="hero-kicker">TEAM PORTFOLIO &amp; HACKATHON ARCHIVE</span>
+          <h1 id="hero-title" class="hero-title">
+            Four engineers building AI &amp; full-stack systems in 48-hour sprints.
+          </h1>
+
+          <p class="hero-lead">
+            423IN is a competitive hackathon team from Uzbekistan &amp; Kazakhstan. This site archives our shipped competition builds, technical architecture, and the four people behind them.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-red" href="#tapes">EXPLORE PROJECTS</a>
+            <a class="btn btn-outline" href="#crew">MEET THE TEAM</a>
+          </div>
+        </div>
+
+        <!-- 80s Catalog Summary Table -->
+        <aside class="hero-spec" aria-label="Team portfolio summary">
+          <div class="spec-head">
+            <span>DOSSIER // 423IN</span>
+            <span>TEAM PORTFOLIO</span>
+          </div>
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt>WHAT WE ARE</dt>
+              <dd class="accent-gold">4-MEMBER HACKATHON TEAM</dd>
+            </div>
+            <div class="spec-row">
+              <dt>FOCUS</dt>
+              <dd>AI SYSTEMS · INFRA · FULL-STACK</dd>
+            </div>
+            <div class="spec-row">
+              <dt>MUNICH</dt>
+              <dd class="accent-red">01 — FIDESCORE (1ST PLACE)</dd>
+            </div>
+            <div class="spec-row">
+              <dt>TASHKENT</dt>
+              <dd>03 — LAGRANGE RX (3RD PLACE)</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 01: PULL-OUT VHS TAPE HOLDERS -->
+    <section class="section" id="tapes" aria-labelledby="tapes-title">
+      <div class="wrap">
+        <div class="sec-bar">
+          <div>
+            <span class="sec-num">01 // SHIPPED PROJECTS</span>
+            <h2 id="tapes-title">Podium Tapes</h2>
+          </div>
+          <p class="sec-note">Hover or tap a VHS sleeve to pull the tape out, or inspect the full build breakdown.</p>
+        </div>
+
+        <div class="tape-grid">
+          <!-- Tape 01: FidesCore -->
+          <article class="tape-card">
+            <div class="vhs-holder" tabindex="0" role="group" aria-label="FidesCore VHS cassette holder">
+              <div class="cassette-track">
+                <img
+                  class="cassette-img"
+                  src="assets/vhs-cassette.png"
+                  alt="Physical 423IN black VHS cassette tape"
+                />
+              </div>
+              <div class="sleeve-box">
+                <img
+                  class="sleeve-img"
+                  src="assets/sleeve-fidescore.png"
+                  alt="FidesCore 1980s VHS slipcase — 01 Munich FinTech"
+                />
+              </div>
+            </div>
+
+            <div class="tape-details">
+              <div class="tape-top">
+                <span class="badge-red">01 // 1ST PLACE</span>
+                <span class="tape-date">MUNICH &middot; JUN 2026</span>
+              </div>
+              <h3>FidesCore</h3>
+              <p class="tape-event">EuroTech &times; HKTE Hackathon &middot; FinTech</p>
+              <p class="tape-desc">
+                Multi-agent company evaluation platform. Specialist agents gather, cross-examine, and verify evidence into a justified verdict instead of a single opaque score.
+              </p>
+              <div class="tag-list">
+                <span>Multi-Agent AI</span>
+                <span>FinTech</span>
+                <span>Verification</span>
+              </div>
+              <div class="tape-cta">
+                <button type="button" class="btn-inspect" data-tape="fidescore">INSPECT TAPE</button>
+                <a class="repo-link" href="https://github.com/itsamirkhon/fidescore" target="_blank" rel="noopener">GITHUB &#8599;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tape 02: Lagrange Rx -->
+          <article class="tape-card">
+            <div class="vhs-holder" tabindex="0" role="group" aria-label="Lagrange Rx VHS cassette holder">
+              <div class="cassette-track">
+                <img
+                  class="cassette-img"
+                  src="assets/vhs-cassette.png"
+                  alt="Physical 423IN black VHS cassette tape"
+                />
+              </div>
+              <div class="sleeve-box">
+                <img
+                  class="sleeve-img"
+                  src="assets/sleeve-lagrange.png"
+                  alt="Lagrange Rx 1980s VHS slipcase — 03 Tashkent AI"
+                />
+              </div>
+            </div>
+
+            <div class="tape-details">
+              <div class="tape-top">
+                <span class="badge-gold">03 // 3RD PLACE</span>
+                <span class="tape-date">TASHKENT &middot; NOV 2026</span>
+              </div>
+              <h3>Lagrange Rx</h3>
+              <p class="tape-event">National AI Hackathon &middot; HealthTech</p>
+              <p class="tape-desc">
+                Procurement planner for prescription pharma importers. Verified documents feed a ClientGraph ontology and digital twin, followed by MILP optimization and an independent Order #3735 legality check.
+              </p>
+              <div class="tag-list">
+                <span>Ontology</span>
+                <span>Digital Twin</span>
+                <span>MILP</span>
+                <span>Compliance</span>
+              </div>
+              <div class="tape-cta">
+                <button type="button" class="btn-inspect" data-tape="lagrange">INSPECT TAPE</button>
+                <a class="repo-link" href="https://github.com/itsamirkhon/lagrange-main" target="_blank" rel="noopener">GITHUB &#8599;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: TEAM MEMBERS WITH REAL PORTRAITS & BIOS -->
+    <section class="section" id="crew" aria-labelledby="crew-title">
+      <div class="wrap">
+        <div class="sec-bar">
+          <div>
+            <span class="sec-num">02 // THE TEAM</span>
+            <h2 id="crew-title">Members</h2>
+          </div>
+          <p class="sec-note">Who builds what inside 423IN.</p>
+        </div>
+
+        <div class="member-grid">
+          <!-- Member 01: Ibrohim Bahritidinov -->
+          <article class="member-card">
+            <div class="member-bar">
+              <span>OP-01</span>
+              <span>TASHKENT</span>
+            </div>
+            <div class="member-photo">
+              <img src="assets/member-ibrohim.png" alt="Portrait of Ibrohim Bahritidinov" />
+            </div>
+            <div class="member-body">
+              <h3>Ibrohim Bahritidinov</h3>
+              <p class="member-role">DevOps, Infrastructure, Backend</p>
+              <p class="member-bio">
+                CS @ INHA Tashkent &amp; FIRST Global Tajikistan Team Lead. Builds Go/Python/Rust backends, self-hosted Docker/Caddy infra, and deterministic MILP optimization systems.
+              </p>
+              <div class="member-links">
+                <a href="https://ibrohim.work" target="_blank" rel="noopener">ibrohim.work &#8599;</a>
+                <a href="https://github.com/ibrohim-b" target="_blank" rel="noopener">GitHub &#8599;</a>
+                <a href="https://www.linkedin.com/in/bahritidinov-ibrohim/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Member 02: Imamatdin Sultaniyazov -->
+          <article class="member-card">
+            <div class="member-bar">
+              <span>OP-02</span>
+              <span>NUKUS</span>
+            </div>
+            <div class="member-photo">
+              <img src="assets/member-imamatdin.png" alt="Avatar of Imamatdin Sultaniyazov" />
+            </div>
+            <div class="member-body">
+              <h3>Imamatdin Sultaniyazov</h3>
+              <p class="member-role">AI, Full-Stack</p>
+              <p class="member-bio">
+                AI &amp; systems researcher building deep RL optimization, autonomous red/blue pentesting agents, satellite ML pipelines for the Aral Sea, and full-stack interfaces.
+              </p>
+              <div class="member-links">
+                <a href="https://imamatdin.com" target="_blank" rel="noopener">imamatdin.com &#8599;</a>
+                <a href="https://github.com/Imamatdin" target="_blank" rel="noopener">GitHub &#8599;</a>
+                <a href="https://x.com/Imamatdin_S" target="_blank" rel="noopener">X &#8599;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Member 03: Amirkhon Abdunabiev -->
+          <article class="member-card">
+            <div class="member-bar">
+              <span>OP-03</span>
+              <span>KHUJAND / MUNICH</span>
+            </div>
+            <div class="member-photo">
+              <img src="assets/member-amirkhon.png" alt="Portrait of Amirkhon Abdunabiev" />
+            </div>
+            <div class="member-body">
+              <h3>Amirkhon Abdunabiev</h3>
+              <p class="member-role">AI, Product, Design &amp; Pitch</p>
+              <p class="member-bio">
+                AI engineer &amp; GDG Build with AI speaker. Leads multi-agent architecture, knowledge ontologies, product direction, and stage pitches for FidesCore &amp; Lagrange Rx.
+              </p>
+              <div class="member-links">
+                <a href="https://amirkhon.blog" target="_blank" rel="noopener">amirkhon.blog &#8599;</a>
+                <a href="https://github.com/itsamirkhon" target="_blank" rel="noopener">GitHub &#8599;</a>
+                <a href="https://www.linkedin.com/in/amirkhon-abdunabiev" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Member 04: Anna Napriyenko -->
+          <article class="member-card member-onboarding">
+            <div class="member-bar">
+              <span>OP-04</span>
+              <span class="tag-onboarding">ONBOARDING</span>
+            </div>
+            <div class="member-photo">
+              <img src="assets/member-anna.jpg" alt="Portrait of Anna Napriyenko" />
+            </div>
+            <div class="member-body">
+              <h3>Anna Napriyenko</h3>
+              <p class="member-role">CS &middot; Project Management (Joining)</p>
+              <p class="member-bio">
+                Astana-based CS student (NIS, Stanford Pre-Collegiate Organizational Leadership, TKS Innovation Scholar &amp; PM). Joining 423IN for upcoming sprints.
+              </p>
+              <div class="member-links">
+                <a href="https://www.linkedin.com/in/napriyenko-anna" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="stack-strip" aria-label="Technical stack">
+          <span>TYPESCRIPT / JS</span>
+          <span>PYTHON</span>
+          <span>GO / RUST</span>
+          <span>DOCKER / LINUX</span>
+          <span>MULTI-AGENT AI</span>
+          <span>KNOWLEDGE GRAPHS</span>
+          <span>MILP OPTIMIZATION</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: PORTFOLIO CONTACT -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <span class="sec-num">03 // REACH OUT</span>
+          <h2 id="contact-title" class="contact-h2">Questions, collabs, or recruiting?</h2>
+          <p class="contact-copy">
+            Whether you are a hackathon organizer, sponsor, engineering recruiter, or fellow builder — send a message to the team or explore our individual portfolios above.
+          </p>
+          <div class="direct-row">
+            <button type="button" class="btn-copy" data-copy="crew@423in.dev">CREW@423IN.DEV [COPY]</button>
+            <a class="btn-copy" href="https://github.com/itsamirkhon" target="_blank" rel="noopener">GITHUB // FIDESCORE &amp; LAGRANGE &#8599;</a>
+          </div>
+        </div>
+
+        <form class="signal-form" id="signal-form" novalidate>
+          <div class="field">
+            <label for="f-name">YOUR NAME / ORG</label>
+            <input id="f-name" name="name" type="text" placeholder="Alex // Recruiter or Organizer" required />
+          </div>
+          <div class="field">
+            <label for="f-reply">EMAIL OR TELEGRAM</label>
+            <input id="f-reply" name="reply" type="text" placeholder="alex@company.com" required />
+          </div>
+          <div class="field">
+            <label for="f-msg">MESSAGE</label>
+            <textarea id="f-msg" name="message" rows="3" placeholder="Tell us what you're reaching out about..." required></textarea>
+          </div>
+          <div class="form-bottom">
+            <button type="submit" class="btn btn-red">SEND MESSAGE</button>
+            <span class="form-msg" id="form-msg" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span>423IN // TEAM PORTFOLIO</span>
+      <span>TASHKENT &middot; NUKUS &middot; ASTANA &middot; MUNICH</span>
+      <a href="#top">BACK TO TOP &#8593;</a>
+    </div>
+  </footer>
+
+  <!-- Physical VHS Box Back + VCR Playback Inspector -->
+  <dialog id="tape-dialog" class="tape-dialog" aria-labelledby="dlg-title">
+    <div class="dlg-bar">
+      <div class="dlg-bar-left">
+        <span class="dlg-rec-dot" aria-hidden="true"></span>
+        <span id="dlg-tag">TAPE-01 // VHS HI-FI</span>
+      </div>
+      <div class="dlg-bar-right">
+        <span id="dlg-counter" class="dlg-counter">00:00:00</span>
+        <button type="button" id="dlg-close">EJECT &#9650;</button>
+      </div>
+    </div>
+
+    <div class="dlg-layout">
+      <!-- Left: Physical VHS Slipcase Back Cover / Liner Notes -->
+      <div class="vhs-back-cover">
+        <div class="vhs-back-stripes" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+
+        <div class="vhs-back-top">
+          <span id="dlg-cat" class="vhs-cat">CAT. NO. 423-01</span>
+          <span id="dlg-format" class="vhs-format-stamp">VHS HI-FI // SP</span>
+        </div>
+
+        <div class="vhs-cassette-preview" id="dlg-cassette-preview">
+          <img src="assets/vhs-cassette.png" alt="Physical 423IN VHS cassette" />
+          <div class="reel-spin reel-left" aria-hidden="true"></div>
+          <div class="reel-spin reel-right" aria-hidden="true"></div>
+        </div>
+
+        <p id="dlg-where" class="dlg-where"></p>
+        <h3 id="dlg-title" class="dlg-title"></h3>
+        <p id="dlg-desc" class="dlg-desc"></p>
+
+        <!-- Authentic 80s VHS Liner-Notes Spec Grid -->
+        <dl class="vhs-credits" id="dlg-credits"></dl>
+
+        <div class="vhs-back-foot">
+          <div class="vhs-barcode" aria-hidden="true">
+            <div class="barcode-bars"></div>
+            <span>423IN-ARCHIVE-2026</span>
+          </div>
+          <a id="dlg-repo" class="btn btn-red" href="#" target="_blank" rel="noopener">OPEN GITHUB &#8599;</a>
+        </div>
+      </div>
+
+      <!-- Right: Playable 80s VCR Chapter Deck -->
+      <div class="vcr-deck">
+        <div class="vcr-crt" id="dlg-crt">
+          <div class="vcr-osd-row">
+            <span id="vcr-mode-badge" class="vcr-play-badge">PLAY &#9654;</span>
+            <span id="vcr-ch-badge" class="vcr-ch-badge">CH 01 / 04</span>
+          </div>
+
+          <div class="vcr-stage-body">
+            <span id="vcr-stage-ts" class="vcr-stage-ts">T+00:08:00</span>
+            <h4 id="vcr-stage-title" class="vcr-stage-title"></h4>
+            <p id="vcr-stage-detail" class="vcr-stage-detail"></p>
+          </div>
+
+          <div class="vcr-progress-wrap">
+            <div class="vcr-progress-track">
+              <div class="vcr-progress-fill" id="vcr-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chapter Cue Buttons -->
+        <div class="vcr-chapters" id="dlg-steps" role="tablist" aria-label="Tape chapters"></div>
+
+        <!-- Physical VCR Transport Buttons -->
+        <div class="vcr-transport" role="group" aria-label="VCR transport controls">
+          <button type="button" class="vcr-key" id="vcr-rew" title="Rewind to previous chapter">&#9664;&#9664; REW</button>
+          <button type="button" class="vcr-key vcr-key-play is-active" id="vcr-play" title="Play / Pause tape">PAUSE &#10074;&#10074;</button>
+          <button type="button" class="vcr-key" id="vcr-ff" title="Fast-forward to next chapter">FF &#9654;&#9654;</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1235 @@
+:root {
+  --bg: #0c0c0b;
+  --surface: #131210;
+  --surface-2: #191815;
+  --line: #282622;
+  --line-bright: #454139;
+  --paper: #f2ede2;
+  --muted: #9a9488;
+  --red: #df3624;
+  --orange: #ef7618;
+  --gold: #f0b82e;
+
+  --disp: "Space Grotesk", "Helvetica Neue", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--paper);
+  font-family: var(--disp);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+/* Optional subtle analog VHS grain */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.9) 2px,
+    rgba(0, 0, 0, 0.9) 3px
+  );
+}
+
+body.grain-off::after {
+  display: none;
+}
+
+::selection {
+  background: var(--red);
+  color: var(--paper);
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+main {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--gold);
+  color: var(--bg);
+  padding: 0.5rem 1rem;
+  font-family: var(--mono);
+  font-weight: 700;
+  z-index: 200;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 44px);
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: rgba(12, 12, 11, 0.94);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 62px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.brand-svg {
+  width: 108px;
+  height: 34px;
+}
+
+.nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav a {
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding: 0.45rem 0.8rem;
+  border: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  color: var(--paper);
+  border-color: var(--line-bright);
+  outline: none;
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+}
+
+.scan-toggle {
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--line-bright);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+}
+
+.scan-toggle:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.rec-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line-bright);
+  color: var(--paper);
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.rec-tag i {
+  width: 7px;
+  height: 7px;
+  background: var(--red);
+  display: inline-block;
+}
+
+/* ---------- Asymmetric Editorial Hero ---------- */
+.hero {
+  border-bottom: 1px solid var(--line);
+  padding: clamp(44px, 7vh, 88px) 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: end;
+}
+
+.hero-logo-block {
+  margin-bottom: 1.75rem;
+}
+
+.hero-kicker {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  margin-bottom: 0.65rem;
+}
+
+.hero-logo-svg {
+  width: min(370px, 100%);
+  height: auto;
+  display: block;
+}
+
+.hero-title {
+  margin: 0 0 1.1rem;
+  font-size: clamp(1.85rem, 3.8vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  max-width: 22ch;
+}
+
+.hero-lead {
+  margin: 0 0 2rem;
+  color: var(--muted);
+  max-width: 52ch;
+  font-size: 1rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.88rem 1.45rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.btn-red {
+  background: var(--red);
+  color: var(--paper);
+  border-color: var(--red);
+}
+
+.btn-red:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--bg);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--paper);
+  border-color: var(--line-bright);
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Right Spec Column */
+.hero-spec {
+  border: 1px solid var(--line-bright);
+  background: var(--surface);
+}
+
+.spec-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line-bright);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.spec-list {
+  margin: 0;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+
+.spec-row:last-child {
+  border-bottom: none;
+}
+
+.spec-row dt {
+  color: var(--muted);
+}
+
+.spec-row dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}
+
+.accent-gold { color: var(--gold); }
+.accent-red { color: var(--red); }
+
+/* ---------- Sections ---------- */
+.section {
+  padding: clamp(56px, 8vw, 96px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sec-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.sec-num {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+}
+
+.sec-bar h2,
+.contact-h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.6vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.sec-note {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* ---------- Pull-Out VHS Tape Holders ---------- */
+.tape-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 36px);
+}
+
+.tape-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: clamp(20px, 3vw, 32px);
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 30px);
+  align-items: center;
+  transition: border-color 0.2s ease;
+}
+
+.tape-card:hover {
+  border-color: var(--line-bright);
+}
+
+.vhs-holder {
+  position: relative;
+  width: 210px;
+  padding-top: 94px; /* Vertical clearance for sliding cassette */
+  margin: 0 auto;
+  cursor: pointer;
+  outline: none;
+}
+
+.cassette-track {
+  position: absolute;
+  top: 94px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cassette-img {
+  width: 100%;
+  height: auto;
+  transform: translateY(-20px);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vhs-holder:hover .cassette-img,
+.vhs-holder:focus-visible .cassette-img,
+.vhs-holder.is-pulled .cassette-img,
+.tape-card:hover .cassette-img {
+  transform: translateY(-92px);
+}
+
+.sleeve-box {
+  position: relative;
+  z-index: 2;
+  border: 1px solid #2b2924;
+  box-shadow: 0 20px 36px rgba(0, 0, 0, 0.78);
+  background: #0a0a09;
+}
+
+.sleeve-img {
+  width: 100%;
+  aspect-ratio: 1 / 1.81;
+  object-fit: cover;
+}
+
+.tape-details {
+  min-width: 0;
+}
+
+.tape-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  margin-bottom: 0.65rem;
+}
+
+.badge-red {
+  color: var(--paper);
+  background: var(--red);
+  padding: 0.15rem 0.5rem;
+  font-weight: 700;
+}
+
+.badge-gold {
+  color: var(--bg);
+  background: var(--gold);
+  padding: 0.15rem 0.5rem;
+  font-weight: 700;
+}
+
+.tape-date {
+  color: var(--muted);
+  align-self: center;
+}
+
+.tape-details h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.tape-event {
+  margin: 0 0 0.85rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--gold);
+}
+
+.tape-desc {
+  margin: 0 0 1.1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.tag-list span {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  border: 1px solid var(--line-bright);
+  padding: 0.2rem 0.5rem;
+  color: var(--paper);
+}
+
+.tape-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.btn-inspect {
+  background: var(--paper);
+  color: var(--bg);
+  border: 1px solid var(--paper);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.55rem 0.95rem;
+  cursor: pointer;
+}
+
+.btn-inspect:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.repo-link {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  text-decoration: none;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line-bright);
+  padding-bottom: 2px;
+}
+
+.repo-link:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+/* ---------- 4-Member Portrait Grid ---------- */
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.member-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease;
+}
+
+.member-card:hover {
+  border-color: var(--line-bright);
+}
+
+.member-onboarding {
+  border-style: dashed;
+}
+
+.member-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.85rem;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.tag-onboarding {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.member-photo {
+  position: relative;
+  aspect-ratio: 1;
+  background: #080807;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.member-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  filter: contrast(1.06) saturate(0.85);
+  transition: filter 0.25s ease, transform 0.35s ease;
+}
+
+.member-card:hover .member-photo img {
+  filter: contrast(1.04) saturate(1.05);
+  transform: scale(1.02);
+}
+
+.member-body {
+  padding: 1.05rem 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.member-body h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.member-role {
+  margin: 0 0 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--gold);
+}
+
+.member-bio {
+  margin: 0 0 1rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+  flex: 1;
+}
+
+.member-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.member-links a {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--paper);
+  border: 1px solid var(--line-bright);
+  padding: 0.28rem 0.55rem;
+  text-decoration: none;
+}
+
+.member-links a:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.stack-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.stack-strip span {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.7rem;
+  background: var(--surface);
+}
+
+/* ---------- Contact ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+
+.contact-copy {
+  margin: 1rem 0 1.5rem;
+  color: var(--muted);
+  max-width: 44ch;
+}
+
+.direct-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.btn-copy {
+  background: var(--surface);
+  color: var(--paper);
+  border: 1px solid var(--line-bright);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  padding: 0.6rem 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-copy:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.signal-form {
+  border: 1px solid var(--line-bright);
+  background: var(--surface);
+  padding: 1.5rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.field label {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--paper);
+  border: 1px solid var(--line-bright);
+  padding: 0.65rem 0.8rem;
+  font-family: var(--disp);
+  font-size: 0.92rem;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.form-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.form-msg {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--gold);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 1.4rem 0;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.footer a {
+  text-decoration: none;
+  color: var(--gold);
+}
+
+/* ---------- Physical VHS Box Back + VCR Deck Dialog ---------- */
+.tape-dialog {
+  background: var(--bg);
+  color: var(--paper);
+  border: 1px solid var(--line-bright);
+  padding: 0;
+  max-width: 920px;
+  width: calc(100% - 2rem);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.9);
+}
+
+.tape-dialog::backdrop {
+  background: rgba(6, 6, 5, 0.88);
+}
+
+.dlg-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 1.15rem;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line-bright);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+}
+
+.dlg-bar-left,
+.dlg-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dlg-rec-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+  display: inline-block;
+}
+
+#dlg-tag {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.dlg-counter {
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line-bright);
+  background: var(--bg);
+  padding: 0.2rem 0.5rem;
+}
+
+.dlg-bar button {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid var(--line-bright);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.28rem 0.65rem;
+  cursor: pointer;
+}
+
+.dlg-bar button:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.tape-dialog button:focus-visible,
+.tape-dialog a:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.dlg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+}
+
+/* Left: Physical VHS Slipcase Back Cover */
+.vhs-back-cover {
+  background: #100f0d;
+  border-right: 1px solid var(--line-bright);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.vhs-back-stripes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3px;
+  margin-bottom: 0.85rem;
+}
+
+.vhs-back-stripes span {
+  height: 5px;
+  display: block;
+}
+
+.vhs-back-stripes span:nth-child(1) { background: var(--red); }
+.vhs-back-stripes span:nth-child(2) { background: var(--orange); }
+.vhs-back-stripes span:nth-child(3) { background: var(--gold); }
+
+.vhs-back-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-bottom: 0.85rem;
+}
+
+.vhs-format-stamp {
+  border: 1px solid var(--line-bright);
+  padding: 0.08rem 0.4rem;
+  color: var(--paper);
+}
+
+.vhs-cassette-preview {
+  position: relative;
+  background: #070706;
+  border: 1px solid var(--line);
+  padding: 0.75rem 1.25rem;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.vhs-cassette-preview img {
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Subtle rotating spool markers aligned with cassette hubs */
+.reel-spin {
+  position: absolute;
+  top: 43%;
+  width: 34px;
+  height: 34px;
+  border: 2px dashed rgba(240, 184, 46, 0.55);
+  border-radius: 50% !important;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.reel-left { left: calc(50% - 69px); }
+.reel-right { left: calc(50% + 35px); }
+
+.tape-dialog.is-playing .reel-spin {
+  opacity: 1;
+  animation: reel-rotate 1.8s linear infinite;
+}
+
+.tape-dialog.is-rewinding .reel-spin {
+  opacity: 1;
+  animation: reel-rotate 0.45s linear infinite reverse;
+}
+
+@keyframes reel-rotate {
+  to { transform: rotate(360deg); }
+}
+
+.dlg-where {
+  margin: 0 0 0.25rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--red);
+}
+
+.dlg-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.dlg-desc {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.vhs-credits {
+  margin: 0 0 1.1rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.vhs-credit-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid #1e1d1a;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.vhs-credit-row:last-child {
+  border-bottom: none;
+}
+
+.vhs-credit-row dt {
+  color: var(--muted);
+}
+
+.vhs-credit-row dd {
+  margin: 0;
+  color: var(--paper);
+  text-align: right;
+}
+
+.vhs-back-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.vhs-barcode {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.barcode-bars {
+  width: 112px;
+  height: 22px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--paper) 0 2px,
+    transparent 2px 4px,
+    var(--paper) 4px 5px,
+    transparent 5px 8px,
+    var(--paper) 8px 11px,
+    transparent 11px 13px
+  );
+  opacity: 0.82;
+}
+
+.vhs-barcode span {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+/* Right: Playable 80s VCR Chapter Deck */
+.vcr-deck {
+  padding: 1.25rem;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.vcr-crt {
+  position: relative;
+  flex: 1;
+  min-height: 210px;
+  background: #070807;
+  border: 2px solid var(--line-bright);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.vcr-crt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.9) 2px,
+    rgba(0, 0, 0, 0.9) 4px
+  );
+}
+
+.vcr-osd-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.vcr-play-badge {
+  color: var(--gold);
+}
+
+.vcr-ch-badge {
+  color: var(--muted);
+}
+
+.vcr-stage-body {
+  padding: 0.9rem 0;
+}
+
+.vcr-stage-ts {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--red);
+  margin-bottom: 0.35rem;
+}
+
+.vcr-stage-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.25rem;
+  color: var(--paper);
+}
+
+.vcr-stage-detail {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.vcr-progress-track {
+  width: 100%;
+  height: 5px;
+  background: #1b1a17;
+  border: 1px solid var(--line-bright);
+}
+
+.vcr-progress-fill {
+  height: 100%;
+  width: 25%;
+  background: linear-gradient(90deg, var(--red), var(--orange), var(--gold));
+  transition: width 0.25s ease;
+}
+
+.vcr-chapters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.vcr-ch-btn {
+  text-align: left;
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 0.55rem 0.65rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.vcr-ch-btn:hover {
+  border-color: var(--line-bright);
+  color: var(--paper);
+}
+
+.vcr-ch-btn.is-current {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: #171510;
+  font-weight: 700;
+}
+
+.vcr-transport {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.vcr-key {
+  background: var(--surface-2);
+  color: var(--paper);
+  border: 1px solid var(--line-bright);
+  border-bottom: 3px solid #050504;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.68rem 0.5rem;
+  cursor: pointer;
+}
+
+.vcr-key:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.vcr-key.is-active {
+  background: var(--gold);
+  color: var(--bg);
+  border-color: var(--gold);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .hero-grid,
+  .tape-grid,
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .member-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .dlg-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vhs-back-cover {
+    border-right: none;
+    border-bottom: 1px solid var(--line-bright);
+  }
+
+  .tape-card {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+}
+
+@media (max-width: 580px) {
+  .nav,
+  .scan-toggle {
+    display: none;
+  }
+
+  .member-grid,
+  .vcr-chapters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cassette-img,
+  .reel-spin {
+    transition: none;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,38 @@
+<svg id="423in-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 112" width="420" height="112" fill="none">
+  <!-- 3-Bar 1980s VHS Tape Stripe -->
+  <g id="tape-stripes">
+    <rect id="stripe-red" x="0" y="10" width="84" height="26" fill="#DF3624" />
+    <rect id="stripe-orange" x="0" y="42" width="84" height="26" fill="#EF7618" />
+    <rect id="stripe-gold" x="0" y="74" width="84" height="26" fill="#F0B82E" />
+  </g>
+
+  <!-- 423 Wordmark -->
+  <g id="wordmark-423">
+    <text
+      x="100"
+      y="96"
+      font-family="Space Grotesk, Helvetica Neue, Arial, sans-serif"
+      font-weight="700"
+      font-size="108"
+      letter-spacing="-5"
+      fill="#F2EDE2"
+    >423</text>
+  </g>
+
+  <!-- Inverted IN Badge -->
+  <g id="in-badge">
+    <rect id="in-bg" x="302" y="12" width="112" height="88" fill="#F2EDE2" />
+    <rect id="in-notch" x="302" y="12" width="14" height="14" fill="#DF3624" />
+    <text
+      id="in-text"
+      x="358"
+      y="79"
+      text-anchor="middle"
+      font-family="IBM Plex Mono, monospace"
+      font-weight="700"
+      font-size="60"
+      letter-spacing="-2"
+      fill="#0C0C0B"
+    >IN</text>
+  </g>
+</svg>
