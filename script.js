@@ -7,12 +7,186 @@
     grainBtn.setAttribute("aria-pressed", String(!off));
   });
 
-  /* 2. Touch / Click Pull-Out VHS & Vinyl Holders */
-  document.querySelectorAll(".vhs-holder, .vinyl-sleeve-holder").forEach((holder) => {
+  /* 2. Touch / Click Pull-Out VHS Holders */
+  document.querySelectorAll(".vhs-holder").forEach((holder) => {
     holder.addEventListener("click", () => {
       holder.classList.toggle("is-pulled");
     });
   });
+
+  /* 2b. Interactive LP Crate + Live Member Turntable */
+  const memberOrder = ["ibrohim", "imamatdin", "amirkhon", "anna"];
+  const members = {
+    ibrohim: {
+      cat: "CAT. 423-01 // 33⅓ RPM",
+      city: "TASHKENT, UZ",
+      name: "Ibrohim Bahritidinov",
+      role: "DevOps, Infrastructure, Backend",
+      photo: "assets/member-ibrohim.png",
+      bio: "CS @ INHA Tashkent & FIRST Global Tajikistan Team Lead. Builds Go/Python/Rust backends, self-hosted Docker/Caddy infrastructure, and deterministic MILP optimization systems.",
+      tracks: [
+        ["A1 · BACKEND", "Go, Python, Rust & Fast APIs"],
+        ["A2 · INFRA", "Docker, Caddy, PostgreSQL, VPS"],
+        ["A3 · SYSTEMS", "MILP + CVaR Engines & Robotics"]
+      ],
+      links: [
+        ["ibrohim.work ↗", "https://ibrohim.work"],
+        ["GitHub ↗", "https://github.com/ibrohim-b"],
+        ["LinkedIn ↗", "https://www.linkedin.com/in/bahritidinov-ibrohim/"]
+      ]
+    },
+    imamatdin: {
+      cat: "CAT. 423-02 // 33⅓ RPM",
+      city: "NUKUS, UZ",
+      name: "Imamatdin Sultaniyazov",
+      role: "AI, Full-Stack",
+      photo: "assets/member-imamatdin.png",
+      bio: "AI & systems researcher building deep RL cooling optimization, autonomous red/blue pentesting platforms, satellite ML pipelines for the Aral Sea, and full-stack interfaces.",
+      tracks: [
+        ["A1 · AI / RL", "Deep RL & Multi-Agent Pentesting"],
+        ["A2 · EARTH ML", "Aral Sea Satellite Foundation Pipelines"],
+        ["A3 · FULL-STACK", "React, TypeScript & Custom Linux Tooling"]
+      ],
+      links: [
+        ["imamatdin.com ↗", "https://imamatdin.com"],
+        ["GitHub ↗", "https://github.com/Imamatdin"],
+        ["X ↗", "https://x.com/Imamatdin_S"]
+      ]
+    },
+    amirkhon: {
+      cat: "CAT. 423-03 // 33⅓ RPM",
+      city: "KHUJAND / MUNICH",
+      name: "Amirkhon Abdunabiev",
+      role: "AI, Product, Design & Pitch",
+      photo: "assets/member-amirkhon.png",
+      bio: "AI engineer & GDG Build with AI speaker. Leads multi-agent architecture, knowledge ontologies, product direction, and stage pitches for FidesCore & Lagrange Rx.",
+      tracks: [
+        ["A1 · ONTOLOGY", "Knowledge Graphs & Digital Twins"],
+        ["A2 · MULTI-AGENT", "FidesCore & Auditable AI Verdicts"],
+        ["A3 · PRODUCT", "UI Direction & Competition Pitches"]
+      ],
+      links: [
+        ["amirkhon.blog ↗", "https://amirkhon.blog"],
+        ["GitHub ↗", "https://github.com/itsamirkhon"],
+        ["LinkedIn ↗", "https://www.linkedin.com/in/amirkhon-abdunabiev"]
+      ]
+    },
+    anna: {
+      cat: "CAT. 423-04 // 45 RPM · ONBOARDING",
+      city: "ASTANA, KZ",
+      name: "Anna Napriyenko",
+      role: "CS · Project Management (Joining)",
+      photo: "assets/member-anna.jpg",
+      bio: "Astana-based CS student (Nazarbayev Intellectual Schools, Stanford Pre-Collegiate Organizational Leadership, TKS Innovation Scholar & Project Manager). Joining 423IN for upcoming sprints.",
+      tracks: [
+        ["B1 · STRATEGY", "TKS Innovation & Project Management"],
+        ["B2 · LEADERSHIP", "Stanford Pre-Collegiate Leadership"],
+        ["B3 · FOUNDATION", "CS, Math & Physics (NIS Astana)"]
+      ],
+      links: [
+        ["LinkedIn ↗", "https://www.linkedin.com/in/napriyenko-anna"]
+      ]
+    }
+  };
+
+  const ttStage = document.getElementById("memberTurntable");
+  const ttStatus = document.getElementById("tt-status");
+  const ttSpinBtn = document.getElementById("tt-spin");
+  const ttPrevBtn = document.getElementById("tt-prev");
+  const ttNextBtn = document.getElementById("tt-next");
+  const ttPortrait = document.getElementById("tt-portrait");
+  const ttCat = document.getElementById("tt-cat");
+  const ttCity = document.getElementById("tt-city");
+  const ttName = document.getElementById("tt-name");
+  const ttRole = document.getElementById("tt-role");
+  const ttBio = document.getElementById("tt-bio");
+  const ttTracks = document.getElementById("tt-tracks");
+  const ttLinks = document.getElementById("tt-links");
+  const crateSleeves = Array.from(document.querySelectorAll(".crate-sleeve"));
+
+  let activeMemberIdx = 0;
+  let ttSpinning = true;
+
+  function setTurntableSpin(spinning) {
+    ttSpinning = spinning;
+    ttStage?.classList.toggle("is-spinning", spinning);
+    if (ttSpinBtn) ttSpinBtn.textContent = spinning ? "LIFT ARM" : "DROP NEEDLE";
+    if (ttStatus) {
+      const rpm = memberOrder[activeMemberIdx] === "anna" ? "45 RPM" : "33⅓ RPM";
+      ttStatus.textContent = spinning ? `SPINNING // ${rpm}` : "ARM LIFTED // STANDBY";
+    }
+  }
+
+  function selectMember(key) {
+    const m = members[key];
+    if (!m) return;
+    activeMemberIdx = memberOrder.indexOf(key);
+
+    crateSleeves.forEach((btn) => {
+      const match = btn.dataset.member === key;
+      btn.classList.toggle("is-selected", match);
+      btn.setAttribute("aria-selected", String(match));
+    });
+
+    if (ttPortrait) {
+      ttPortrait.src = m.photo;
+      ttPortrait.alt = `Portrait of ${m.name}`;
+    }
+    if (ttCat) ttCat.textContent = m.cat;
+    if (ttCity) ttCity.textContent = m.city;
+    if (ttName) ttName.textContent = m.name;
+    if (ttRole) ttRole.textContent = m.role;
+    if (ttBio) ttBio.textContent = m.bio;
+
+    if (ttTracks) {
+      ttTracks.innerHTML = "";
+      m.tracks.forEach(([k, v]) => {
+        const li = document.createElement("li");
+        const s1 = document.createElement("span");
+        s1.textContent = k;
+        const s2 = document.createElement("span");
+        s2.textContent = v;
+        li.append(s1, s2);
+        ttTracks.appendChild(li);
+      });
+    }
+
+    if (ttLinks) {
+      ttLinks.innerHTML = "";
+      m.links.forEach(([label, href]) => {
+        const a = document.createElement("a");
+        a.href = href;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = label;
+        ttLinks.appendChild(a);
+      });
+    }
+
+    setTurntableSpin(true);
+  }
+
+  crateSleeves.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.member) selectMember(btn.dataset.member);
+    });
+  });
+
+  ttPrevBtn?.addEventListener("click", () => {
+    const nextIdx = (activeMemberIdx - 1 + memberOrder.length) % memberOrder.length;
+    selectMember(memberOrder[nextIdx]);
+  });
+
+  ttNextBtn?.addEventListener("click", () => {
+    const nextIdx = (activeMemberIdx + 1) % memberOrder.length;
+    selectMember(memberOrder[nextIdx]);
+  });
+
+  ttSpinBtn?.addEventListener("click", () => {
+    setTurntableSpin(!ttSpinning);
+  });
+
+  selectMember("ibrohim");
 
   /* 3. Physical VHS Back Cover + Playable VCR Chapter Deck */
   const tapes = {
