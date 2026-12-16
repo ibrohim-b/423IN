@@ -142,8 +142,8 @@ main {
 }
 
 .brand-svg {
-  width: 108px;
-  height: 34px;
+  width: 96px;
+  height: auto;
 }
 
 .nav {
@@ -211,11 +211,11 @@ main {
 }
 
 .hero-logo-block {
-  margin-bottom: 1.75rem;
+  margin-bottom: 1rem;
 }
 
 .hero-logo-svg {
-  width: min(370px, 100%);
+  width: min(320px, 100%);
   height: auto;
   display: block;
 }
