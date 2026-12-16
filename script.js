@@ -1,16 +1,9 @@
 (() => {
-  /* 1. Analog Grain Toggle */
-  const grainBtn = document.getElementById("toggle-grain");
-  grainBtn?.addEventListener("click", () => {
-    const off = document.body.classList.toggle("grain-off");
-    grainBtn.textContent = off ? "GRAIN: OFF" : "GRAIN: ON";
-    grainBtn.setAttribute("aria-pressed", String(!off));
-  });
-
-  /* 2. Touch / Click Pull-Out VHS Holders */
-  document.querySelectorAll(".vhs-holder").forEach((holder) => {
+  /* 1. Touch / Click / Keyboard Pull-Out Media Holders */
+  document.querySelectorAll(".vhs-holder, .disk-holder").forEach((holder) => {
     holder.addEventListener("click", () => {
-      holder.classList.toggle("is-pulled");
+      const pulled = holder.classList.toggle("is-pulled");
+      holder.setAttribute("aria-pressed", String(pulled));
     });
   });
 
@@ -113,6 +106,7 @@
   const dlgSteps = document.getElementById("dlg-steps");
   const dlgRepo = document.getElementById("dlg-repo");
 
+  const dlgCrt = document.getElementById("dlg-crt");
   const modeBadge = document.getElementById("vcr-mode-badge");
   const chBadge = document.getElementById("vcr-ch-badge");
   const stageTs = document.getElementById("vcr-stage-ts");
@@ -123,6 +117,7 @@
   const rewBtn = document.getElementById("vcr-rew");
   const playBtn = document.getElementById("vcr-play");
   const ffBtn = document.getElementById("vcr-ff");
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   let activeTape = null;
   let chapterIdx = 0;
@@ -138,7 +133,7 @@
     return `${h}:${m}:${s}`;
   }
 
-  function renderChapter(idx) {
+  function renderChapter(idx, moveFocus = false) {
     if (!activeTape) return;
     const chapters = activeTape.chapters;
     chapterIdx = (idx + chapters.length) % chapters.length;
@@ -149,11 +144,23 @@
     if (stageTitle) stageTitle.textContent = ch.title;
     if (stageDetail) stageDetail.textContent = ch.detail;
     if (progressFill) progressFill.style.width = `${((chapterIdx + 1) / chapters.length) * 100}%`;
+    if (dlgCrt) dlgCrt.setAttribute("aria-labelledby", `vcr-tab-${chapterIdx}`);
 
     dlgSteps?.querySelectorAll(".vcr-ch-btn").forEach((btn, i) => {
-      btn.classList.toggle("is-current", i === chapterIdx);
-      btn.setAttribute("aria-selected", String(i === chapterIdx));
+      const selected = i === chapterIdx;
+      btn.classList.toggle("is-current", selected);
+      btn.setAttribute("aria-selected", String(selected));
+      btn.setAttribute("tabindex", selected ? "0" : "-1");
+      if (selected && moveFocus) btn.focus();
     });
+  }
+
+  function restartPlayTimer() {
+    clearInterval(playTimer);
+    if (!isPlaying) return;
+    playTimer = setInterval(() => {
+      renderChapter(chapterIdx + 1);
+    }, 3600);
   }
 
   function setPlaying(playing) {
@@ -161,6 +168,7 @@
     dlg?.classList.toggle("is-playing", playing);
     if (playBtn) {
       playBtn.classList.toggle("is-active", playing);
+      playBtn.setAttribute("aria-pressed", String(playing));
       playBtn.textContent = playing ? "PAUSE ❚❚" : "PLAY ▶";
     }
     if (modeBadge) {
@@ -175,9 +183,7 @@
         tapeSecs += 1;
         if (dlgCounter) dlgCounter.textContent = formatCounter(tapeSecs);
       }, 1000);
-      playTimer = setInterval(() => {
-        renderChapter(chapterIdx + 1);
-      }, 3600);
+      restartPlayTimer();
     }
   }
 
@@ -222,19 +228,41 @@
           const b = document.createElement("button");
           b.type = "button";
           b.className = "vcr-ch-btn";
+          b.id = `vcr-tab-${idx}`;
           b.setAttribute("role", "tab");
+          b.setAttribute("aria-controls", "dlg-crt");
           b.textContent = ch.label;
           b.addEventListener("click", () => {
             renderChapter(idx);
+            restartPlayTimer();
             tapeSecs = (idx + 1) * 12;
             if (dlgCounter) dlgCounter.textContent = formatCounter(tapeSecs);
+          });
+          b.addEventListener("keydown", (e) => {
+            let nextIdx = null;
+            if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+              nextIdx = idx + 1;
+            } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+              nextIdx = idx - 1;
+            } else if (e.key === "Home") {
+              nextIdx = 0;
+            } else if (e.key === "End") {
+              nextIdx = item.chapters.length - 1;
+            }
+            if (nextIdx !== null) {
+              e.preventDefault();
+              renderChapter(nextIdx, true);
+              restartPlayTimer();
+              tapeSecs = (chapterIdx + 1) * 12;
+              if (dlgCounter) dlgCounter.textContent = formatCounter(tapeSecs);
+            }
           });
           dlgSteps.appendChild(b);
         });
       }
 
       renderChapter(0);
-      setPlaying(true);
+      setPlaying(!reducedMotionQuery.matches);
 
       if (typeof dlg.showModal === "function") dlg.showModal();
     });
@@ -243,12 +271,14 @@
   rewBtn?.addEventListener("click", () => {
     flashRewindEffect();
     renderChapter(chapterIdx - 1);
+    restartPlayTimer();
     tapeSecs = Math.max(0, tapeSecs - 12);
     if (dlgCounter) dlgCounter.textContent = formatCounter(tapeSecs);
   });
 
   ffBtn?.addEventListener("click", () => {
     renderChapter(chapterIdx + 1);
+    restartPlayTimer();
     tapeSecs += 12;
     if (dlgCounter) dlgCounter.textContent = formatCounter(tapeSecs);
   });
@@ -295,24 +325,50 @@
   /* 5. Contact Form */
   const form = document.getElementById("signal-form");
   const msgEl = document.getElementById("form-msg");
+  const requiredFields = [
+    { el: form?.elements.namedItem("name"), label: "NAME / ORG" },
+    { el: form?.elements.namedItem("reply"), label: "EMAIL OR TELEGRAM" },
+    { el: form?.elements.namedItem("message"), label: "MESSAGE" }
+  ];
+
+  requiredFields.forEach(({ el }) => {
+    el?.addEventListener("input", () => {
+      if (el.value.trim()) el.removeAttribute("aria-invalid");
+    });
+  });
+
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const name = form.elements.namedItem("name")?.value.trim();
-    const reply = form.elements.namedItem("reply")?.value.trim();
-    const msg = form.elements.namedItem("message")?.value.trim();
-
-    if (!name || !reply || !msg) {
-      if (msgEl) {
-        msgEl.textContent = "ERR: FILL ALL FIELDS.";
-        msgEl.style.color = "var(--red)";
+    const missing = [];
+    requiredFields.forEach(({ el, label }) => {
+      if (!el) return;
+      if (!el.value.trim()) {
+        el.setAttribute("aria-invalid", "true");
+        missing.push({ el, label });
+      } else {
+        el.removeAttribute("aria-invalid");
       }
+    });
+
+    if (missing.length > 0) {
+      if (msgEl) {
+        msgEl.textContent = `ERR: REQUIRED — ${missing.map((m) => m.label).join(", ")}.`;
+        msgEl.className = "form-msg is-error";
+      }
+      missing[0].el.focus();
       return;
     }
 
+    const name = requiredFields[0].el.value.trim();
+    const reply = requiredFields[1].el.value.trim();
+    const msg = requiredFields[2].el.value.trim();
+    const subject = encodeURIComponent(`[423IN Portfolio] Message from ${name}`);
+    const body = encodeURIComponent(`From: ${name}\nReply via: ${reply}\n\n${msg}`);
+    window.location.href = `mailto:crew@423in.dev?subject=${subject}&body=${body}`;
+
     if (msgEl) {
-      msgEl.textContent = `SIGNAL LOGGED FOR ${name.toUpperCase()}.`;
-      msgEl.style.color = "var(--gold)";
+      msgEl.textContent = `MAIL DRAFT OPENED FOR CREW@423IN.DEV — OR COPY EMAIL ABOVE.`;
+      msgEl.className = "form-msg is-success";
     }
-    form.reset();
   });
 })();

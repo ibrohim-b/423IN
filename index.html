@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#tapes">Skip to projects</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Minimal Hairline Header -->
   <header class="header" role="banner">
@@ -36,13 +36,12 @@
       </nav>
 
       <div class="header-meta">
-        <button type="button" class="scan-toggle" id="toggle-grain" aria-pressed="true">GRAIN: ON</button>
         <span class="rec-tag"><i aria-hidden="true"></i> PORTFOLIO // 2026</span>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- HERO: CLEAR TEAM PORTFOLIO & ARCHIVE -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
@@ -99,16 +98,16 @@
           </div>
         </div>
 
-        <!-- 80s Catalog Summary Table -->
+        <!-- Team Summary Table -->
         <aside class="hero-spec" aria-label="Team portfolio summary">
           <div class="spec-head">
-            <span>DOSSIER // 423IN</span>
-            <span>TEAM PORTFOLIO</span>
+            <span>423IN</span>
+            <span>TEAM SUMMARY</span>
           </div>
           <dl class="spec-list">
             <div class="spec-row">
-              <dt>WHAT WE ARE</dt>
-              <dd class="accent-gold">4-MEMBER HACKATHON TEAM</dd>
+              <dt>TEAM</dt>
+              <dd>4 ENGINEERS · UZ &amp; KZ</dd>
             </div>
             <div class="spec-row">
               <dt>FOCUS</dt>
@@ -141,22 +140,28 @@
         <div class="tape-grid">
           <!-- Tape 01: FidesCore -->
           <article class="tape-card">
-            <div class="vhs-holder" tabindex="0" role="group" aria-label="FidesCore VHS cassette holder">
-              <div class="cassette-track">
+            <button type="button" class="vhs-holder" aria-pressed="false" aria-label="Pull FidesCore VHS cassette from sleeve">
+              <span class="cassette-track">
                 <img
                   class="cassette-img"
                   src="assets/vhs-cassette.png"
+                  width="692"
+                  height="397"
+                  decoding="async"
                   alt="Physical 423IN black VHS cassette tape"
                 />
-              </div>
-              <div class="sleeve-box">
+              </span>
+              <span class="sleeve-box">
                 <img
                   class="sleeve-img"
                   src="assets/sleeve-fidescore.png"
+                  width="496"
+                  height="902"
+                  decoding="async"
                   alt="FidesCore 1980s VHS slipcase — 01 Munich FinTech"
                 />
-              </div>
-            </div>
+              </span>
+            </button>
 
             <div class="tape-details">
               <div class="tape-top">
@@ -168,11 +173,11 @@
               <p class="tape-desc">
                 Multi-agent company evaluation platform. Specialist agents gather, cross-examine, and verify evidence into a justified verdict instead of a single opaque score.
               </p>
-              <div class="tag-list">
-                <span>Multi-Agent AI</span>
-                <span>FinTech</span>
-                <span>Verification</span>
-              </div>
+              <ul class="tag-list" aria-label="FidesCore tags">
+                <li>Multi-Agent AI</li>
+                <li>FinTech</li>
+                <li>Verification</li>
+              </ul>
               <div class="tape-cta">
                 <button type="button" class="btn-inspect" data-tape="fidescore">INSPECT TAPE</button>
                 <a class="repo-link" href="https://github.com/itsamirkhon/fidescore" target="_blank" rel="noopener">GITHUB &#8599;</a>
@@ -182,22 +187,28 @@
 
           <!-- Tape 02: Lagrange Rx -->
           <article class="tape-card">
-            <div class="vhs-holder" tabindex="0" role="group" aria-label="Lagrange Rx VHS cassette holder">
-              <div class="cassette-track">
+            <button type="button" class="vhs-holder" aria-pressed="false" aria-label="Pull Lagrange Rx VHS cassette from sleeve">
+              <span class="cassette-track">
                 <img
                   class="cassette-img"
                   src="assets/vhs-cassette.png"
+                  width="692"
+                  height="397"
+                  decoding="async"
                   alt="Physical 423IN black VHS cassette tape"
                 />
-              </div>
-              <div class="sleeve-box">
+              </span>
+              <span class="sleeve-box">
                 <img
                   class="sleeve-img"
                   src="assets/sleeve-lagrange.png"
+                  width="580"
+                  height="1052"
+                  decoding="async"
                   alt="Lagrange Rx 1980s VHS slipcase — 03 Tashkent AI"
                 />
-              </div>
-            </div>
+              </span>
+            </button>
 
             <div class="tape-details">
               <div class="tape-top">
@@ -209,12 +220,12 @@
               <p class="tape-desc">
                 Procurement planner for prescription pharma importers. Verified documents feed a ClientGraph ontology and digital twin, followed by MILP optimization and an independent Order #3735 legality check.
               </p>
-              <div class="tag-list">
-                <span>Ontology</span>
-                <span>Digital Twin</span>
-                <span>MILP</span>
-                <span>Compliance</span>
-              </div>
+              <ul class="tag-list" aria-label="Lagrange Rx tags">
+                <li>Ontology</li>
+                <li>Digital Twin</li>
+                <li>MILP</li>
+                <li>Compliance</li>
+              </ul>
               <div class="tape-cta">
                 <button type="button" class="btn-inspect" data-tape="lagrange">INSPECT TAPE</button>
                 <a class="repo-link" href="https://github.com/itsamirkhon/lagrange-main" target="_blank" rel="noopener">GITHUB &#8599;</a>
@@ -230,42 +241,50 @@
       <div class="wrap">
         <div class="sec-bar">
           <div>
-            <span class="sec-num">02 // THE TEAM — 3.5" HD DISKETTES</span>
+            <span class="sec-num">02 // THE TEAM</span>
             <h2 id="crew-title">Members</h2>
           </div>
-          <p class="sec-note">Four builders, formatted on 1.44MB high-density disks.</p>
         </div>
 
         <div class="diskette-row">
           <!-- Disk 01: Ibrohim Bahritidinov -->
           <article class="disk-card">
-            <div class="disk-drive-bay">
-              <div class="disk-visual">
-                <img class="disk-shell-img" src="assets/disk-01.png" alt="3.5-inch floppy diskette 01" />
-                <div class="disk-sticker-overlay">
-                  <div class="sticker-portrait">
-                    <img src="assets/member-ibrohim.png" alt="Portrait of Ibrohim Bahritidinov" />
-                  </div>
-                  <div class="sticker-meta">
-                    <span class="sticker-code">SYS-01</span>
-                    <strong>IBROHIM B.</strong>
-                    <span>TASHKENT</span>
-                  </div>
-                </div>
-                <div class="disk-sheen" aria-hidden="true"></div>
-              </div>
-              <div class="drive-bezel" aria-hidden="true">
-                <span class="drive-path">A:\IBROHIM.SYS</span>
-                <span class="drive-state">
-                  <i class="drive-led"></i>
-                  <span class="drive-eject-btn">EJECT</span>
+            <button type="button" class="disk-holder" aria-pressed="false" aria-label="Pull Ibrohim Bahritidinov 3.5-inch diskette from sleeve">
+              <span class="disk-stage">
+                <span class="disk-track">
+                  <span class="disk-visual">
+                    <img class="disk-shell-img" src="assets/disk-01.png" width="732" height="771" loading="lazy" decoding="async" alt="3.5-inch floppy diskette 01" />
+                    <span class="disk-label-overlay">
+                      <span class="disk-label-head">423IN // DISK 01</span>
+                      <strong>GO · PYTHON · RUST</strong>
+                      <span>DOCKER · CADDY · MILP</span>
+                    </span>
+                    <span class="disk-sheen" aria-hidden="true"></span>
+                  </span>
                 </span>
-              </div>
-            </div>
+                <span class="disk-jacket">
+                  <span class="jacket-notch" aria-hidden="true"></span>
+                  <span class="jacket-stripes" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="jacket-top">
+                    <span class="jacket-code">SYS-01</span>
+                    <span class="jacket-city">TASHKENT</span>
+                  </span>
+                  <span class="jacket-profile">
+                    <span class="jacket-portrait">
+                      <img src="assets/member-ibrohim.png" width="400" height="400" decoding="async" alt="Portrait of Ibrohim Bahritidinov" />
+                    </span>
+                    <span class="jacket-meta">
+                      <span class="jacket-name">Ibrohim B.</span>
+                      <span class="jacket-role">DevOps · Infra · Backend</span>
+                    </span>
+                  </span>
+                  <span class="jacket-foot">A:\IBROHIM.SYS</span>
+                </span>
+              </span>
+            </button>
 
             <div class="disk-details">
               <h3>Ibrohim Bahritidinov</h3>
-              <p class="disk-role">DevOps, Infrastructure, Backend</p>
               <p class="disk-bio">
                 CS @ INHA Tashkent &amp; FIRST Global Tajikistan Lead. Go/Python/Rust backends, Docker/Caddy infra, and MILP engines.
               </p>
@@ -279,33 +298,42 @@
 
           <!-- Disk 02: Imamatdin Sultaniyazov -->
           <article class="disk-card">
-            <div class="disk-drive-bay">
-              <div class="disk-visual">
-                <img class="disk-shell-img" src="assets/disk-02.png" alt="3.5-inch floppy diskette 02" />
-                <div class="disk-sticker-overlay">
-                  <div class="sticker-portrait">
-                    <img src="assets/member-imamatdin.png" alt="Portrait of Imamatdin Sultaniyazov" />
-                  </div>
-                  <div class="sticker-meta">
-                    <span class="sticker-code">SYS-02</span>
-                    <strong>IMAMATDIN S.</strong>
-                    <span>NUKUS</span>
-                  </div>
-                </div>
-                <div class="disk-sheen" aria-hidden="true"></div>
-              </div>
-              <div class="drive-bezel" aria-hidden="true">
-                <span class="drive-path">B:\IMAMATDIN.SYS</span>
-                <span class="drive-state">
-                  <i class="drive-led"></i>
-                  <span class="drive-eject-btn">EJECT</span>
+            <button type="button" class="disk-holder" aria-pressed="false" aria-label="Pull Imamatdin Sultaniyazov 3.5-inch diskette from sleeve">
+              <span class="disk-stage">
+                <span class="disk-track">
+                  <span class="disk-visual">
+                    <img class="disk-shell-img" src="assets/disk-02.png" width="921" height="958" loading="lazy" decoding="async" alt="3.5-inch floppy diskette 02" />
+                    <span class="disk-label-overlay">
+                      <span class="disk-label-head">423IN // DISK 02</span>
+                      <strong>DEEP RL · RED/BLUE AI</strong>
+                      <span>SATELLITE ML · FULL-STACK</span>
+                    </span>
+                    <span class="disk-sheen" aria-hidden="true"></span>
+                  </span>
                 </span>
-              </div>
-            </div>
+                <span class="disk-jacket">
+                  <span class="jacket-notch" aria-hidden="true"></span>
+                  <span class="jacket-stripes" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="jacket-top">
+                    <span class="jacket-code">SYS-02</span>
+                    <span class="jacket-city">NUKUS</span>
+                  </span>
+                  <span class="jacket-profile">
+                    <span class="jacket-portrait">
+                      <img src="assets/member-imamatdin.png" width="896" height="1152" decoding="async" alt="Portrait of Imamatdin Sultaniyazov" />
+                    </span>
+                    <span class="jacket-meta">
+                      <span class="jacket-name">Imamatdin S.</span>
+                      <span class="jacket-role">AI · Full-Stack</span>
+                    </span>
+                  </span>
+                  <span class="jacket-foot">B:\IMAMATDIN.SYS</span>
+                </span>
+              </span>
+            </button>
 
             <div class="disk-details">
               <h3>Imamatdin Sultaniyazov</h3>
-              <p class="disk-role">AI, Full-Stack</p>
               <p class="disk-bio">
                 AI &amp; systems researcher: deep RL cooling optimization, red/blue pentesting agents, and Aral Sea satellite ML pipelines.
               </p>
@@ -319,33 +347,42 @@
 
           <!-- Disk 03: Amirkhon Abdunabiev -->
           <article class="disk-card">
-            <div class="disk-drive-bay">
-              <div class="disk-visual">
-                <img class="disk-shell-img" src="assets/disk-03.png" alt="3.5-inch floppy diskette 03" />
-                <div class="disk-sticker-overlay">
-                  <div class="sticker-portrait">
-                    <img src="assets/member-amirkhon.png" alt="Portrait of Amirkhon Abdunabiev" />
-                  </div>
-                  <div class="sticker-meta">
-                    <span class="sticker-code">SYS-03</span>
-                    <strong>AMIRKHON A.</strong>
-                    <span>KHUJAND / MUC</span>
-                  </div>
-                </div>
-                <div class="disk-sheen" aria-hidden="true"></div>
-              </div>
-              <div class="drive-bezel" aria-hidden="true">
-                <span class="drive-path">C:\AMIRKHON.SYS</span>
-                <span class="drive-state">
-                  <i class="drive-led"></i>
-                  <span class="drive-eject-btn">EJECT</span>
+            <button type="button" class="disk-holder" aria-pressed="false" aria-label="Pull Amirkhon Abdunabiev 3.5-inch diskette from sleeve">
+              <span class="disk-stage">
+                <span class="disk-track">
+                  <span class="disk-visual">
+                    <img class="disk-shell-img" src="assets/disk-03.png" width="922" height="919" loading="lazy" decoding="async" alt="3.5-inch floppy diskette 03" />
+                    <span class="disk-label-overlay">
+                      <span class="disk-label-head">423IN // DISK 03</span>
+                      <strong>MULTI-AGENT · ONTOLOGY</strong>
+                      <span>PRODUCT UI · GDG SPEAKER</span>
+                    </span>
+                    <span class="disk-sheen" aria-hidden="true"></span>
+                  </span>
                 </span>
-              </div>
-            </div>
+                <span class="disk-jacket">
+                  <span class="jacket-notch" aria-hidden="true"></span>
+                  <span class="jacket-stripes" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="jacket-top">
+                    <span class="jacket-code">SYS-03</span>
+                    <span class="jacket-city">KHUJAND / MUC</span>
+                  </span>
+                  <span class="jacket-profile">
+                    <span class="jacket-portrait">
+                      <img src="assets/member-amirkhon.png" width="400" height="400" decoding="async" alt="Portrait of Amirkhon Abdunabiev" />
+                    </span>
+                    <span class="jacket-meta">
+                      <span class="jacket-name">Amirkhon A.</span>
+                      <span class="jacket-role">AI · Product · Pitch</span>
+                    </span>
+                  </span>
+                  <span class="jacket-foot">C:\AMIRKHON.SYS</span>
+                </span>
+              </span>
+            </button>
 
             <div class="disk-details">
               <h3>Amirkhon Abdunabiev</h3>
-              <p class="disk-role">AI, Product, Design &amp; Pitch</p>
               <p class="disk-bio">
                 AI engineer &amp; GDG speaker. Multi-agent architecture, knowledge ontologies, product UI, and stage pitches.
               </p>
@@ -359,33 +396,42 @@
 
           <!-- Disk 04: Anna Napriyenko -->
           <article class="disk-card disk-card-onboarding">
-            <div class="disk-drive-bay">
-              <div class="disk-visual">
-                <img class="disk-shell-img" src="assets/disk-04.png" alt="3.5-inch floppy diskette 04" />
-                <div class="disk-sticker-overlay">
-                  <div class="sticker-portrait">
-                    <img src="assets/member-anna.jpg" alt="Portrait of Anna Napriyenko" />
-                  </div>
-                  <div class="sticker-meta">
-                    <span class="sticker-code">SYS-04 · JOINING</span>
-                    <strong>ANNA N.</strong>
-                    <span>ASTANA</span>
-                  </div>
-                </div>
-                <div class="disk-sheen" aria-hidden="true"></div>
-              </div>
-              <div class="drive-bezel" aria-hidden="true">
-                <span class="drive-path">D:\ANNA.SYS</span>
-                <span class="drive-state">
-                  <i class="drive-led"></i>
-                  <span class="drive-eject-btn">EJECT</span>
+            <button type="button" class="disk-holder" aria-pressed="false" aria-label="Pull Anna Napriyenko 3.5-inch diskette from sleeve">
+              <span class="disk-stage">
+                <span class="disk-track">
+                  <span class="disk-visual">
+                    <img class="disk-shell-img" src="assets/disk-04.png" width="942" height="943" loading="lazy" decoding="async" alt="3.5-inch floppy diskette 04" />
+                    <span class="disk-label-overlay">
+                      <span class="disk-label-head">423IN // DISK 04</span>
+                      <strong>CS · PROJECT MGMT</strong>
+                      <span>STANFORD · TKS SCHOLAR</span>
+                    </span>
+                    <span class="disk-sheen" aria-hidden="true"></span>
+                  </span>
                 </span>
-              </div>
-            </div>
+                <span class="disk-jacket">
+                  <span class="jacket-notch" aria-hidden="true"></span>
+                  <span class="jacket-stripes" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="jacket-top">
+                    <span class="jacket-code">SYS-04 · JOINING</span>
+                    <span class="jacket-city">ASTANA</span>
+                  </span>
+                  <span class="jacket-profile">
+                    <span class="jacket-portrait">
+                      <img src="assets/member-anna.jpg" width="956" height="1280" decoding="async" alt="Portrait of Anna Napriyenko" />
+                    </span>
+                    <span class="jacket-meta">
+                      <span class="jacket-name">Anna N.</span>
+                      <span class="jacket-role">CS · Project Mgmt</span>
+                    </span>
+                  </span>
+                  <span class="jacket-foot">D:\ANNA.SYS</span>
+                </span>
+              </span>
+            </button>
 
             <div class="disk-details">
               <h3>Anna Napriyenko</h3>
-              <p class="disk-role">CS &middot; Project Management</p>
               <p class="disk-bio">
                 Astana CS student (NIS, Stanford Pre-Collegiate Leadership, TKS Innovation Scholar &amp; PM). Joining upcoming sprints.
               </p>
@@ -396,15 +442,15 @@
           </article>
         </div>
 
-        <div class="stack-strip" aria-label="Technical stack">
-          <span>TYPESCRIPT / JS</span>
-          <span>PYTHON</span>
-          <span>GO / RUST</span>
-          <span>DOCKER / LINUX</span>
-          <span>MULTI-AGENT AI</span>
-          <span>KNOWLEDGE GRAPHS</span>
-          <span>MILP OPTIMIZATION</span>
-        </div>
+        <ul class="stack-strip" aria-label="Technical stack">
+          <li>TYPESCRIPT / JS</li>
+          <li>PYTHON</li>
+          <li>GO / RUST</li>
+          <li>DOCKER / LINUX</li>
+          <li>MULTI-AGENT AI</li>
+          <li>KNOWLEDGE GRAPHS</li>
+          <li>MILP OPTIMIZATION</li>
+        </ul>
       </div>
     </section>
 
@@ -425,19 +471,19 @@
 
         <form class="signal-form" id="signal-form" novalidate>
           <div class="field">
-            <label for="f-name">YOUR NAME / ORG</label>
-            <input id="f-name" name="name" type="text" placeholder="Alex // Recruiter or Organizer" required />
+            <label for="f-name">YOUR NAME / ORG <span class="req-mark" aria-hidden="true">*</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Alex // Recruiter or Organizer" required />
           </div>
           <div class="field">
-            <label for="f-reply">EMAIL OR TELEGRAM</label>
-            <input id="f-reply" name="reply" type="text" placeholder="alex@company.com" required />
+            <label for="f-reply">EMAIL OR TELEGRAM <span class="req-mark" aria-hidden="true">*</span></label>
+            <input id="f-reply" name="reply" type="text" autocomplete="email" placeholder="alex@company.com" required />
           </div>
           <div class="field">
-            <label for="f-msg">MESSAGE</label>
+            <label for="f-msg">MESSAGE <span class="req-mark" aria-hidden="true">*</span></label>
             <textarea id="f-msg" name="message" rows="3" placeholder="Tell us what you're reaching out about..." required></textarea>
           </div>
           <div class="form-bottom">
-            <button type="submit" class="btn btn-red">SEND MESSAGE</button>
+            <button type="submit" class="btn btn-red">DRAFT EMAIL</button>
             <span class="form-msg" id="form-msg" role="status" aria-live="polite"></span>
           </div>
         </form>
@@ -479,13 +525,15 @@
         </div>
 
         <div class="vhs-cassette-preview" id="dlg-cassette-preview">
-          <img src="assets/vhs-cassette.png" alt="Physical 423IN VHS cassette" />
-          <div class="reel-spin reel-left" aria-hidden="true"></div>
-          <div class="reel-spin reel-right" aria-hidden="true"></div>
+          <div class="vhs-cassette-stage">
+            <img src="assets/vhs-cassette.png" width="692" height="397" decoding="async" alt="Physical 423IN VHS cassette" />
+            <div class="reel-spin reel-left" aria-hidden="true"></div>
+            <div class="reel-spin reel-right" aria-hidden="true"></div>
+          </div>
         </div>
 
         <p id="dlg-where" class="dlg-where"></p>
-        <h3 id="dlg-title" class="dlg-title"></h3>
+        <h2 id="dlg-title" class="dlg-title"></h2>
         <p id="dlg-desc" class="dlg-desc"></p>
 
         <dl class="vhs-credits" id="dlg-credits"></dl>
@@ -501,7 +549,7 @@
 
       <!-- Right: Playable 80s VCR Chapter Deck -->
       <div class="vcr-deck">
-        <div class="vcr-crt" id="dlg-crt">
+        <div class="vcr-crt" id="dlg-crt" role="tabpanel">
           <div class="vcr-osd-row">
             <span id="vcr-mode-badge" class="vcr-play-badge">PLAY &#9654;</span>
             <span id="vcr-ch-badge" class="vcr-ch-badge">CH 01 / 04</span>
@@ -509,7 +557,7 @@
 
           <div class="vcr-stage-body">
             <span id="vcr-stage-ts" class="vcr-stage-ts">T+00:08:00</span>
-            <h4 id="vcr-stage-title" class="vcr-stage-title"></h4>
+            <h3 id="vcr-stage-title" class="vcr-stage-title"></h3>
             <p id="vcr-stage-detail" class="vcr-stage-detail"></p>
           </div>
 
