@@ -403,10 +403,11 @@ select:focus-visible {
   left: 50%;
   top: 70.1%;
   transform: translate(-50%, -50%);
+  z-index: 6;
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
-  padding: 0.16em 0.55em;
+  padding: 0.2em 0.58em;
   background: rgba(12, 12, 11, 0.85);
   border: 1px solid rgba(228, 193, 106, 0.35);
   border-radius: 2px;
@@ -415,8 +416,17 @@ select:focus-visible {
   font-weight: 700;
   letter-spacing: 0.16em;
   color: var(--silk);
+  text-decoration: none;
   white-space: nowrap;
-  pointer-events: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.brand-badge:hover,
+.brand-badge:focus-visible {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(12, 12, 11, 0.96);
 }
 
 .brand-stripes {
