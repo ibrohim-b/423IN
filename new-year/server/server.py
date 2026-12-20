@@ -20,6 +20,14 @@ MAX_CARDS = int(os.environ.get("MAX_CARDS", "5000"))
 
 ID_ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789"
 ID_RE = re.compile(r"^[a-z0-9_-]{3,16}$", re.IGNORECASE)
+VALID_LANGS = {"en", "uz", "ru"}
+
+
+def normalize_lang(value) -> str:
+    if not isinstance(value, str):
+        return "en"
+    norm = value.strip().lower()
+    return norm if norm in VALID_LANGS else "en"
 
 IP_WINDOW_SEC = 600
 IP_LIMIT = 15
@@ -147,10 +155,13 @@ class CardHandler(BaseHTTPRequestHandler):
             entry = read_card(raw_id)
             if not entry:
                 return self._send_json(404, {"error": "Card not found."})
+            from_val = entry.get("from")
             return self._send_json(200, {
                 "id": raw_id,
                 "name": entry["name"],
                 "message": entry["message"],
+                "from": from_val if isinstance(from_val, str) else "",
+                "lang": normalize_lang(entry.get("lang")),
             })
 
         return self._send_json(404, {"error": "Not found"})
@@ -192,21 +203,29 @@ class CardHandler(BaseHTTPRequestHandler):
 
         name = body.get("name")
         message = body.get("message")
+        from_val = body.get("from")
         name = name.strip()[:80] if isinstance(name, str) else ""
         message = message.strip()[:4000] if isinstance(message, str) else ""
+        from_val = from_val.strip()[:60] if isinstance(from_val, str) else ""
+        lang = normalize_lang(body.get("lang"))
 
         if not name or not message:
             return self._send_json(400, {"error": "Both name and message are required."})
+
+        record = {
+            "name": name,
+            "message": message,
+            "lang": lang,
+            "createdAt": datetime.now(timezone.utc).isoformat(),
+        }
+        if from_val:
+            record["from"] = from_val
 
         with _lock:
             if _card_count >= MAX_CARDS:
                 return self._send_json(503, {"error": "Card storage limit reached."})
             cid = generate_id()
-            write_card_atomic(cid, {
-                "name": name,
-                "message": message,
-                "createdAt": datetime.now(timezone.utc).isoformat(),
-            })
+            write_card_atomic(cid, record)
             _card_count += 1
 
         return self._send_json(201, {"id": cid})
