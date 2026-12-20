@@ -1,0 +1,26 @@
+[Unit]
+Description=423IN New Year Short-Link Card API
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Environment=HOST=127.0.0.1
+Environment=PORT=8787
+Environment=DATA_DIR=/var/lib/423in-cards/cards
+Environment=MAX_CARDS=5000
+ExecStart=/usr/bin/python3 /var/www/423in.club/new-year/server/server.py
+Restart=on-failure
+RestartSec=3
+
+# Hardening & resource limits
+MemoryMax=96M
+TasksMax=32
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/423in-cards
+
+[Install]
+WantedBy=multi-user.target

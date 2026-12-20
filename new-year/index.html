@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0c0c0b" />
+  <meta name="description" content="Tap the VHS tape to play a New Year 2027 greeting from 423IN.CLUB." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.423in.club/new-year" />
+  <meta property="og:site_name" content="423IN.CLUB" />
+  <meta property="og:title" content="423IN.CLUB // Happy New Year 2027" />
+  <meta property="og:description" content="Someone sent you a New Year 2027 VHS tape. Tap to insert and play." />
+  <meta property="og:image" content="https://www.423in.club/new-year/og-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="423IN.CLUB // Happy New Year 2027" />
+  <meta name="twitter:description" content="Someone sent you a New Year 2027 VHS tape. Tap to insert and play." />
+  <meta name="twitter:image" content="https://www.423in.club/new-year/og-card.jpg" />
+
+  <title>423IN.CLUB // New Year 2027</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0b'/%3E%3Crect x='8' y='14' width='48' height='8' fill='%23df3624'/%3E%3Crect x='8' y='24' width='48' height='8' fill='%23ef7618'/%3E%3Crect x='8' y='34' width='48' height='8' fill='%23f0b82e'/%3E%3Crect x='8' y='46' width='48' height='6' fill='%23f2ede2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/new-year/styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <h1 class="sr-only">423IN.CLUB — New Year 2027 VHS Greeting Card</h1>
+    <div id="sr-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <section class="tv-wrap" id="tv" data-state="unloaded" aria-label="423IN.CLUB New Year 2027 CRT TV and VCR">
+      <div class="tv-frame">
+        <!-- Photorealistic matte-black 1990s CRT TV/VCR combo -->
+        <img
+          class="tv-photo"
+          src="/new-year/crt-tv-vcr.jpg"
+          width="761"
+          height="853"
+          alt="Matte black 1990s CRT TV and VCR combo unit"
+          draggable="false"
+        />
+
+        <!-- Live 4:3 CRT Screen Overlay -->
+        <div class="crt-screen" id="crt-screen">
+          <div class="crt-content" id="crt-content"></div>
+
+          <div class="crt-tracking" aria-hidden="true"></div>
+          <div class="crt-scanlines" aria-hidden="true"></div>
+          <div class="crt-vignette" aria-hidden="true"></div>
+          <div class="crt-glare" aria-hidden="true"></div>
+          <div class="crt-power-flash" aria-hidden="true"></div>
+
+          <div class="crt-osd" aria-hidden="true">
+            <span class="osd-tl" id="osd-mode">NO TAPE</span>
+            <span class="osd-tr">SP</span>
+            <span class="osd-bl">423-NY27</span>
+            <span class="osd-br" id="osd-counter">00:00:00</span>
+          </div>
+        </div>
+
+        <!-- Brand Badge above VHS Slot -->
+        <div class="brand-badge" aria-hidden="true">
+          <span class="brand-stripes"><span></span><span></span><span></span></span>
+          <span>423IN.CLUB</span>
+        </div>
+
+        <!-- VHS Slot Clip Area with Photorealistic VHS Front Spine -->
+        <div class="tape-slot">
+          <button
+            type="button"
+            class="tape-btn"
+            id="tape-btn"
+            aria-label="Insert VHS tape to play greeting"
+          >
+            <span class="tape-3d">
+              <img
+                class="tape-img"
+                src="/new-year/vhs-spine.jpg"
+                width="900"
+                height="130"
+                alt=""
+                draggable="false"
+              />
+              <span class="tape-spine-text" id="tape-spine-text">NEW YEAR 2027</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Glowing Power LED aligned with the photo's indicator dot -->
+        <span class="power-led" id="power-led" aria-hidden="true"></span>
+      </div>
+
+      <!-- VCR controls: overlaid on the 5 physical buttons on desktop, tactile bar below TV on narrow/short screens -->
+      <div class="hw-controls" role="group" aria-label="VCR controls">
+        <button type="button" class="hw-hit hw-power" id="btn-power" aria-label="Power" aria-pressed="true" title="Power (P)">
+          <span class="hw-lbl">POWER</span>
+        </button>
+        <button type="button" class="hw-hit hw-rew" id="btn-rew" aria-label="Rewind" title="Rewind (Left Arrow)">
+          <span class="hw-lbl">REW</span>
+        </button>
+        <button type="button" class="hw-hit hw-play" id="btn-play" aria-label="Play or Pause" aria-pressed="false" title="Play / Pause (Space)">
+          <span class="hw-lbl">PLAY</span>
+        </button>
+        <button type="button" class="hw-hit hw-ff" id="btn-ff" aria-label="Skip to full message" title="Fast Forward (Right Arrow)">
+          <span class="hw-lbl">FF</span>
+        </button>
+        <button type="button" class="hw-hit hw-eject" id="btn-eject" aria-label="Eject tape" title="Eject (E)">
+          <span class="hw-lbl">EJECT</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="load-notice" class="load-notice" role="alert" hidden></div>
+
+    <div class="below-actions">
+      <button type="button" class="read-link" id="open-reader" hidden>Read full card</button>
+      <button type="button" class="make-link" id="open-maker">Make a card</button>
+      <a class="home-link" href="/">423IN.CLUB</a>
+    </div>
+  </main>
+
+  <!-- Card Maker Modal -->
+  <dialog id="maker-dialog" class="maker-dialog" aria-labelledby="maker-title">
+    <div class="maker-shell">
+      <div class="maker-head">
+        <h2 id="maker-title">Make a card</h2>
+        <button type="button" class="maker-close" id="close-maker" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="maker-form" class="maker-form" method="dialog" novalidate>
+        <div class="field">
+          <div class="field-label-row">
+            <label for="input-name">To (name)</label>
+            <span class="char-count" id="count-name" aria-live="off">0/80</span>
+          </div>
+          <input id="input-name" type="text" maxlength="80" placeholder="Alex" autocomplete="off" required />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label for="input-from">From (optional)</label>
+              <span class="char-count" id="count-from" aria-live="off">0/60</span>
+            </div>
+            <input id="input-from" type="text" maxlength="60" placeholder="Your name" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="input-lang">Heading language</label>
+            <select id="input-lang">
+              <option value="en">EN — New Year 2027</option>
+              <option value="uz">UZ — Yangi yil 2027</option>
+              <option value="ru">RU — Новый год 2027</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="input-message">Message</label>
+            <span class="char-count" id="count-message" aria-live="off">0/4000</span>
+          </div>
+          <textarea id="input-message" rows="5" maxlength="4000" placeholder="Write your New Year 2027 message..." required></textarea>
+        </div>
+
+        <p class="maker-status" id="maker-status" role="status" aria-live="polite"></p>
+
+        <button type="submit" class="maker-submit" id="btn-create">Create &amp; Copy Link</button>
+      </form>
+
+      <div id="maker-result" class="maker-result" hidden>
+        <p class="maker-status" id="result-status" role="status" aria-live="polite"></p>
+
+        <div class="field">
+          <label for="share-url">Shareable link</label>
+          <input id="share-url" type="text" readonly aria-label="Shareable card link" />
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="maker-submit" id="btn-copy-again">Copy link</button>
+          <button type="button" class="btn-secondary" id="btn-preview-card">Preview on TV</button>
+          <button type="button" class="btn-ghost" id="btn-make-another">Make another</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Full-letter Reader Modal (comfortable reading on mobile/desktop) -->
+  <dialog id="reader-dialog" class="maker-dialog reader-dialog" aria-labelledby="reader-title">
+    <div class="maker-shell">
+      <div class="maker-head">
+        <h2 id="reader-title">Happy New Year 2027</h2>
+        <button type="button" class="maker-close" id="close-reader" aria-label="Close">&times;</button>
+      </div>
+      <div class="reader-body-wrap">
+        <p class="reader-body" id="reader-body"></p>
+        <p class="reader-from" id="reader-from" hidden></p>
+      </div>
+      <button type="button" class="btn-secondary" id="reader-done">Back to TV</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="/new-year/app.js"></script>
+</body>
+</html>
