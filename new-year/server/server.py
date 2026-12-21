@@ -276,33 +276,51 @@ def build_email_content(card_id: str, lang: str, author: str) -> tuple[str, str,
     if author:
         if lang_key == "uz":
             subject = f"{author} sizga 423IN.CLUB orqali Yangi 2027-yil tabriknomasini yubordi"
-            intro = f"{author} sizga 423IN.CLUB saytida Yangi 2027-yil VHS tabriknomasini yubordi."
+            intro = f"{author} sizga Yangi 2027-yil VHS tabriknomasini yubordi."
+            tape_label = "YANGI YIL 2027"
+            tape_cta = "▶ KASSETANI BOSIB OCHING"
+            osd_mode = "KASSETA TAYYOR"
             cta = "Tabriknomani ochish"
             footer = "423in.club/new-year orqali yuborildi. Agar bu xatni kutmagan bo'lsangiz, e'tibor bermang."
         elif lang_key == "ru":
             subject = f"{author} отправил(а) вам новогоднюю открытку 2027 на 423IN.CLUB"
-            intro = f"{author} отправил(а) вам новогоднюю VHS-открытку 2027 на 423IN.CLUB."
+            intro = f"{author} отправил(а) вам новогоднюю VHS-открытку 2027."
+            tape_label = "НОВЫЙ ГОД 2027"
+            tape_cta = "▶ НАЖМИТЕ НА КАССЕТУ"
+            osd_mode = "КАССЕТА ГОТОВА"
             cta = "Открыть открытку"
             footer = "Отправлено через 423in.club/new-year. Если вы не ждали это письмо, просто проигнорируйте его."
         else:
             subject = f"{author} sent you a New Year 2027 card on 423IN.CLUB"
-            intro = f"{author} sent you a New Year 2027 VHS card on 423IN.CLUB."
+            intro = f"{author} sent you a New Year 2027 VHS tape."
+            tape_label = "NEW YEAR 2027"
+            tape_cta = "▶ TAP TAPE TO PLAY"
+            osd_mode = "NO TAPE"
             cta = "Open your card"
             footer = "Sent via 423in.club/new-year. Didn't expect this? You can safely ignore this email."
     else:
         if lang_key == "uz":
             subject = "Kimdir sizga 423IN.CLUB orqali Yangi 2027-yil tabriknomasini yubordi"
-            intro = "Kimdir sizga 423IN.CLUB saytida anonim Yangi 2027-yil VHS tabriknomasini yubordi."
+            intro = "Kimdir sizga anonim Yangi 2027-yil VHS tabriknomasini yubordi."
+            tape_label = "YANGI YIL 2027"
+            tape_cta = "▶ KASSETANI BOSIB OCHING"
+            osd_mode = "KASSETA TAYYOR"
             cta = "Tabriknomani ochish"
             footer = "423in.club/new-year orqali anonim yuborildi. Agar bu xatni kutmagan bo'lsangiz, e'tibor bermang."
         elif lang_key == "ru":
             subject = "Кто-то отправил вам новогоднюю открытку 2027 на 423IN.CLUB"
-            intro = "Кто-то отправил вам анонимную новогоднюю VHS-открытку 2027 на 423IN.CLUB."
+            intro = "Кто-то отправил вам анонимную новогоднюю VHS-открытку 2027."
+            tape_label = "НОВЫЙ ГОД 2027"
+            tape_cta = "▶ НАЖМИТЕ НА КАССЕТУ"
+            osd_mode = "КАССЕТА ГОТОВА"
             cta = "Открыть открытку"
             footer = "Отправлено анонимно через 423in.club/new-year. Если вы не ждали это письмо, просто проигнорируйте его."
         else:
             subject = "Someone sent you a New Year 2027 card on 423IN.CLUB"
-            intro = "Someone sent you an anonymous New Year 2027 VHS card on 423IN.CLUB."
+            intro = "Someone sent you an anonymous New Year 2027 VHS tape."
+            tape_label = "NEW YEAR 2027"
+            tape_cta = "▶ TAP TAPE TO PLAY"
+            osd_mode = "NO TAPE"
             cta = "Open your card"
             footer = "Sent anonymously via 423in.club/new-year. Didn't expect this? You can safely ignore this email."
 
@@ -310,42 +328,129 @@ def build_email_content(card_id: str, lang: str, author: str) -> tuple[str, str,
 
     esc_subject = html.escape(subject, quote=True)
     esc_intro = html.escape(intro, quote=True)
-    esc_cta = html.escape(cta, quote=True)
+    esc_tape_label = html.escape(tape_label, quote=True)
+    esc_tape_cta = html.escape(tape_cta, quote=True)
+    esc_osd = html.escape(osd_mode, quote=True)
     esc_footer = html.escape(footer, quote=True)
     esc_url = html.escape(card_url, quote=True)
+
+    stripes_cell = (
+        '<td width="22" style="width:22px;vertical-align:middle;padding:0;">'
+        '<table role="presentation" width="22" cellspacing="0" cellpadding="0" border="0">'
+        '<tr><td height="4" style="height:4px;line-height:4px;font-size:1px;background:#df3624;">&nbsp;</td></tr>'
+        '<tr><td height="2" style="height:2px;line-height:2px;font-size:1px;">&nbsp;</td></tr>'
+        '<tr><td height="4" style="height:4px;line-height:4px;font-size:1px;background:#ef7618;">&nbsp;</td></tr>'
+        '<tr><td height="2" style="height:2px;line-height:2px;font-size:1px;">&nbsp;</td></tr>'
+        '<tr><td height="4" style="height:4px;line-height:4px;font-size:1px;background:#f0b82e;">&nbsp;</td></tr>'
+        "</table></td>"
+    )
 
     html_content = (
         "<!DOCTYPE html>"
         f'<html lang="{lang_key}">'
         '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f"<title>{esc_subject}</title></head>"
-        '<body style="margin:0;padding:24px 12px;background:#0c0c0b;color:#f2ede2;'
+        '<body style="margin:0;padding:24px 10px;background:#0c0c0b;color:#f2ede2;'
         'font-family:Helvetica,Arial,sans-serif;">'
-        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">'
+        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#0c0c0b;">'
         '<tr><td align="center">'
+        # Outer 1990s Matte-Black TV/VCR Chassis
         '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" '
-        'style="max-width:480px;background:#131210;border:1px solid #454139;border-radius:10px;overflow:hidden;">'
-        '<tr><td style="padding:18px 24px 0;">'
+        'style="max-width:480px;background:#131210;border:2px solid #2e2c27;border-radius:14px;">'
+        '<tr><td style="padding:18px 18px 16px;">'
+        # CRT Screen Housing
+        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" '
+        'style="background:#0d1525;border:3px solid #24221e;border-radius:10px;">'
+        '<tr><td style="padding:12px 14px 14px;">'
+        # Top VCR OSD row
         '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">'
-        '<tr><td style="height:4px;background:#df3624;"></td>'
-        '<td style="height:4px;background:#ef7618;"></td>'
-        '<td style="height:4px;background:#f0b82e;"></td></tr>'
-        "</table></td></tr>"
-        '<tr><td style="padding:20px 24px 8px;font-family:ui-monospace,Menlo,Consolas,monospace;'
-        'font-size:12px;letter-spacing:0.12em;color:#f0b82e;font-weight:700;">'
-        "423IN.CLUB // NEW YEAR 2027</td></tr>"
-        f'<tr><td style="padding:8px 24px 20px;font-size:17px;line-height:1.5;color:#f2ede2;">{esc_intro}</td></tr>'
-        '<tr><td style="padding:0 24px 22px;">'
-        f'<a href="{esc_url}" style="display:inline-block;padding:12px 22px;background:#bd2617;'
-        'color:#f2ede2;text-decoration:none;border-radius:4px;'
-        'font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;font-weight:700;'
-        f'letter-spacing:0.05em;">{esc_cta}</a></td></tr>'
-        '<tr><td style="padding:0 24px 18px;font-family:ui-monospace,Menlo,Consolas,monospace;'
-        'font-size:12px;line-height:1.45;color:#9a9488;word-break:break-all;">'
-        f'<a href="{esc_url}" style="color:#f0b82e;text-decoration:underline;">{esc_url}</a></td></tr>'
-        '<tr><td style="padding:14px 24px 20px;border-top:1px solid #282622;'
-        f'font-size:12px;line-height:1.45;color:#9a9488;">{esc_footer}</td></tr>'
-        "</table></td></tr></table></body></html>"
+        '<tr>'
+        '<td align="left" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;'
+        f'font-weight:700;letter-spacing:0.1em;color:#f2ede2;"><span style="background:#070706;padding:2px 6px;border-radius:2px;">{esc_osd}</span></td>'
+        '<td align="right" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;'
+        'font-weight:700;letter-spacing:0.1em;color:#f2ede2;"><span style="background:#070706;padding:2px 6px;border-radius:2px;">SP</span></td>'
+        '</tr></table>'
+        # Center CRT Screen Greeting
+        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">'
+        '<tr><td align="center" style="padding:26px 12px 24px;">'
+        '<div style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:700;'
+        'letter-spacing:0.18em;color:#f0b82e;margin-bottom:10px;">423IN.CLUB // 2027</div>'
+        f'<div style="font-size:18px;line-height:1.45;font-weight:700;color:#f2ede2;margin-bottom:10px;">{esc_intro}</div>'
+        '<div style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:700;'
+        f'letter-spacing:0.12em;color:#f0b82e;">{esc_tape_cta}</div>'
+        '</td></tr></table>'
+        # Bottom VCR OSD row
+        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">'
+        '<tr>'
+        '<td align="left" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;'
+        'font-weight:700;letter-spacing:0.1em;color:#f2ede2;"><span style="background:#070706;padding:2px 6px;border-radius:2px;">423-NY27</span></td>'
+        '<td align="right" style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;'
+        'font-weight:700;letter-spacing:0.1em;color:#f2ede2;"><span style="background:#070706;padding:2px 6px;border-radius:2px;">00:20:27</span></td>'
+        '</tr></table>'
+        '</td></tr></table>'
+        # Brand Badge above VHS Slot
+        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">'
+        '<tr><td align="center" style="padding:12px 0 10px;">'
+        '<span style="display:inline-block;padding:3px 10px;background:#0c0c0b;'
+        'border:1px solid #4d4329;border-radius:2px;font-family:ui-monospace,Menlo,Consolas,monospace;'
+        'font-size:10px;font-weight:700;letter-spacing:0.18em;color:#e4c16a;">'
+        '<span style="color:#df3624;">&#9632;</span>'
+        '<span style="color:#ef7618;">&#9632;</span>'
+        '<span style="color:#f0b82e;">&#9632;</span> '
+        '423IN.CLUB</span>'
+        '</td></tr></table>'
+        # Clickable VHS Tape inside VCR Slot
+        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" '
+        'style="background:#070706;border:1px solid #2b2823;border-radius:6px;">'
+        '<tr><td style="padding:6px;">'
+        f'<a href="{esc_url}" target="_blank" rel="noopener noreferrer" '
+        'style="display:block;text-decoration:none;background:#191815;border:1px solid #3c3831;border-radius:4px;padding:5px 8px;">'
+        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">'
+        '<tr>'
+        '<td width="8" style="width:8px;border-right:1px solid #2c2924;">&nbsp;</td>'
+        '<td style="padding:0 5px;">'
+        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" '
+        'style="background:#f2ede2;border-radius:3px;">'
+        '<tr>'
+        f'{stripes_cell}'
+        '<td align="center" style="padding:9px 8px;">'
+        '<div style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;font-weight:700;'
+        f'letter-spacing:0.14em;color:#161513;line-height:1.2;">{esc_tape_label}</div>'
+        '<div style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;font-weight:700;'
+        f'letter-spacing:0.1em;color:#bd2617;margin-top:3px;">{esc_tape_cta}</div>'
+        '</td>'
+        f'{stripes_cell}'
+        '</tr></table>'
+        '</td>'
+        '<td width="8" style="width:8px;border-left:1px solid #2c2924;">&nbsp;</td>'
+        '</tr></table></a>'
+        '</td></tr></table>'
+        # Physical VCR Buttons & RCA Jacks / Power LED Strip
+        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">'
+        '<tr>'
+        '<td align="left" valign="middle" style="padding:12px 2px 2px;font-size:10px;letter-spacing:2px;white-space:nowrap;">'
+        '<span style="color:#f0b82e;">&#9679;</span>'
+        '<span style="color:#f2ede2;">&#9679;</span>'
+        '<span style="color:#df3624;">&#9679;</span>'
+        '</td>'
+        '<td align="center" valign="middle" style="padding:12px 4px 2px;font-family:ui-monospace,Menlo,Consolas,monospace;'
+        'font-size:9px;font-weight:700;letter-spacing:0.08em;color:#7a7469;">'
+        'POWER &nbsp;&middot;&nbsp; REW &nbsp;&middot;&nbsp; '
+        '<span style="color:#e4c16a;">PLAY</span> &nbsp;&middot;&nbsp; FF &nbsp;&middot;&nbsp; EJECT'
+        '</td>'
+        '<td align="right" valign="middle" style="padding:12px 2px 2px;font-size:10px;color:#f0b82e;white-space:nowrap;">&#9679;</td>'
+        '</tr></table>'
+        '</td></tr></table>'
+        # Direct Link & Footer below TV
+        '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:480px;">'
+        '<tr><td align="center" style="padding:14px 12px 6px;font-family:ui-monospace,Menlo,Consolas,monospace;'
+        'font-size:12px;word-break:break-all;">'
+        f'<a href="{esc_url}" style="color:#f0b82e;text-decoration:underline;">{esc_url}</a>'
+        '</td></tr>'
+        '<tr><td align="center" style="padding:4px 12px 0;font-size:11px;line-height:1.45;color:#9a9488;">'
+        f'{esc_footer}'
+        '</td></tr></table>'
+        '</td></tr></table></body></html>'
     )
     return subject, text_content, html_content
 
