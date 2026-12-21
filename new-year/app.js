@@ -26,7 +26,10 @@ const btnFf = document.getElementById("btn-ff");
 const btnEject = document.getElementById("btn-eject");
 
 const API_BASE = "/new-year/api/cards";
+const CONFIG_URL = "/new-year/api/config";
 const SHORT_ID_RE = /^[a-z0-9_-]{3,16}$/i;
+const EMAIL_RE = /^[^\s@<>(),;]+@[^\s@<>(),;]+\.[^\s@<>(),;]{2,}$/;
+const AUTHOR_LINK_RE = /(?:https?:\/\/|www\.|:\/\/)/i;
 
 const openReaderBtn = document.getElementById("open-reader");
 const readerDialog = document.getElementById("reader-dialog");
@@ -47,11 +50,22 @@ const inputName = document.getElementById("input-name");
 const inputFrom = document.getElementById("input-from");
 const inputLang = document.getElementById("input-lang");
 const inputMessage = document.getElementById("input-message");
+const inputEmail = document.getElementById("input-email");
+const inputWebsite = document.getElementById("input-website");
+const emailModeTag = document.getElementById("email-mode-tag");
+const emailHint = document.getElementById("email-hint");
+const turnstileWrap = document.getElementById("turnstile-wrap");
 const countName = document.getElementById("count-name");
 const countFrom = document.getElementById("count-from");
 const countMessage = document.getElementById("count-message");
 const makerStatus = document.getElementById("maker-status");
 const btnCreate = document.getElementById("btn-create");
+
+let emailConfig = { loaded: false, emailEnabled: true, turnstileSiteKey: "" };
+let configFetchPromise = null;
+let turnstileScriptPromise = null;
+let turnstileWidgetId = null;
+let turnstileToken = "";
 
 const resultStatus = document.getElementById("result-status");
 const shareUrlInput = document.getElementById("share-url");
@@ -637,12 +651,125 @@ function clearFieldError(inputEl) {
   inputEl.removeAttribute("aria-describedby");
 }
 
+function fetchEmailConfig() {
+  if (emailConfig.loaded) return Promise.resolve(emailConfig);
+  if (configFetchPromise) return configFetchPromise;
+  configFetchPromise = fetch(CONFIG_URL, { cache: "no-store" })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (data && typeof data === "object") {
+        emailConfig = {
+          loaded: true,
+          emailEnabled: data.emailEnabled !== false,
+          turnstileSiteKey: typeof data.turnstileSiteKey === "string" ? data.turnstileSiteKey.trim() : ""
+        };
+      }
+      updateEmailUI();
+      return emailConfig;
+    })
+    .catch(() => emailConfig)
+    .finally(() => {
+      configFetchPromise = null;
+    });
+  return configFetchPromise;
+}
+
+function loadTurnstileScript() {
+  if (window.turnstile && typeof window.turnstile.render === "function") {
+    return Promise.resolve(window.turnstile);
+  }
+  if (turnstileScriptPromise) return turnstileScriptPromise;
+  turnstileScriptPromise = new Promise((resolve, reject) => {
+    const existing = document.querySelector('script[data-turnstile="1"]');
+    if (existing) {
+      existing.addEventListener("load", () => resolve(window.turnstile), { once: true });
+      existing.addEventListener("error", () => reject(new Error("turnstile_load_failed")), { once: true });
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.defer = true;
+    script.dataset.turnstile = "1";
+    script.addEventListener("load", () => resolve(window.turnstile), { once: true });
+    script.addEventListener("error", () => reject(new Error("turnstile_load_failed")), { once: true });
+    document.head.appendChild(script);
+  }).catch((err) => {
+    turnstileScriptPromise = null;
+    throw err;
+  });
+  return turnstileScriptPromise;
+}
+
+function ensureTurnstileRendered() {
+  const siteKey = emailConfig.turnstileSiteKey;
+  if (!siteKey || !inputEmail.value.trim()) return;
+  loadTurnstileScript()
+    .then((api) => {
+      if (!api || typeof api.render !== "function") return;
+      if (!inputEmail.value.trim()) return;
+      if (turnstileWidgetId !== null) return;
+      turnstileWrap.innerHTML = "";
+      turnstileWidgetId = api.render(turnstileWrap, {
+        sitekey: siteKey,
+        theme: "dark",
+        callback: (token) => {
+          turnstileToken = typeof token === "string" ? token : "";
+        },
+        "expired-callback": () => {
+          turnstileToken = "";
+        },
+        "error-callback": () => {
+          turnstileToken = "";
+        }
+      });
+    })
+    .catch(() => {
+      turnstileToken = "";
+    });
+}
+
+function resetTurnstile() {
+  turnstileToken = "";
+  if (turnstileWidgetId !== null && window.turnstile && typeof window.turnstile.reset === "function") {
+    try {
+      window.turnstile.reset(turnstileWidgetId);
+    } catch {}
+  }
+}
+
+function updateEmailUI() {
+  const fromVal = clipChars(inputFrom.value, 60);
+  const emailVal = inputEmail.value.trim();
+
+  if (fromVal) {
+    emailModeTag.textContent = "With author";
+    emailModeTag.classList.add("is-author");
+    emailHint.textContent = `Email will show it's from "${fromVal}" — your email address is never asked or stored.`;
+  } else {
+    emailModeTag.textContent = "Anonymous";
+    emailModeTag.classList.remove("is-author");
+    emailHint.textContent = 'Leave "From" blank to send anonymously — your own email is never asked or stored.';
+  }
+
+  if (!btnCreate.disabled) {
+    btnCreate.textContent = emailVal ? "Create & Send Email" : "Create & Copy Link";
+  }
+
+  const showTurnstile = Boolean(emailConfig.turnstileSiteKey && emailVal);
+  turnstileWrap.hidden = !showTurnstile;
+  if (showTurnstile) {
+    ensureTurnstileRendered();
+  }
+}
+
 function showMakerFormView() {
   makerTitle.textContent = "Make a card";
   makerForm.hidden = false;
   makerResult.hidden = true;
   makerStatus.textContent = "";
   makerStatus.className = "maker-status";
+  updateEmailUI();
 }
 
 function showMakerResultView(url, statusText, isWarning = false) {
@@ -651,7 +778,7 @@ function showMakerResultView(url, statusText, isWarning = false) {
   makerResult.hidden = false;
   shareUrlInput.value = url;
   resultStatus.textContent = statusText;
-  resultStatus.className = isWarning ? "maker-status" : "maker-status";
+  resultStatus.className = isWarning ? "maker-status is-warning" : "maker-status";
   btnCopyAgain.focus();
 }
 
@@ -712,6 +839,7 @@ openMakerBtn.addEventListener("click", () => {
   updateCharCount(inputName, countName, 80);
   updateCharCount(inputFrom, countFrom, 60);
   updateCharCount(inputMessage, countMessage, 4000);
+  fetchEmailConfig();
   makerDialog.showModal();
 });
 
@@ -723,11 +851,17 @@ inputName.addEventListener("input", () => {
   updateCharCount(inputName, countName, 80);
 });
 inputFrom.addEventListener("input", () => {
+  clearFieldError(inputFrom);
   updateCharCount(inputFrom, countFrom, 60);
+  updateEmailUI();
 });
 inputMessage.addEventListener("input", () => {
   clearFieldError(inputMessage);
   updateCharCount(inputMessage, countMessage, 4000);
+});
+inputEmail.addEventListener("input", () => {
+  clearFieldError(inputEmail);
+  updateEmailUI();
 });
 
 shareUrlInput.addEventListener("focus", () => shareUrlInput.select());
@@ -754,11 +888,16 @@ btnMakeAnother.addEventListener("click", () => {
   inputName.value = "";
   inputFrom.value = "";
   inputMessage.value = "";
+  inputEmail.value = "";
+  inputWebsite.value = "";
   clearFieldError(inputName);
+  clearFieldError(inputFrom);
   clearFieldError(inputMessage);
+  clearFieldError(inputEmail);
   updateCharCount(inputName, countName, 80);
   updateCharCount(inputFrom, countFrom, 60);
   updateCharCount(inputMessage, countMessage, 4000);
+  resetTurnstile();
   showMakerFormView();
   inputName.focus();
 });
@@ -769,9 +908,13 @@ makerForm.addEventListener("submit", async (e) => {
   const from = clipChars(inputFrom.value, 60);
   const lang = normalizeLang(inputLang.value);
   const message = clipChars(inputMessage.value, 4000);
+  const recipientEmail = inputEmail.value.trim();
+  const website = inputWebsite.value;
 
   clearFieldError(inputName);
+  clearFieldError(inputFrom);
   clearFieldError(inputMessage);
+  clearFieldError(inputEmail);
 
   if (!name || !message) {
     if (!name) {
@@ -788,20 +931,50 @@ makerForm.addEventListener("submit", async (e) => {
     return;
   }
 
+  if (recipientEmail) {
+    if (recipientEmail.length > 254 || !EMAIL_RE.test(recipientEmail)) {
+      inputEmail.setAttribute("aria-invalid", "true");
+      inputEmail.setAttribute("aria-describedby", "maker-status");
+      makerStatus.textContent = "! Enter a valid recipient email address.";
+      makerStatus.className = "maker-status is-error";
+      inputEmail.focus();
+      return;
+    }
+    if (from && (AUTHOR_LINK_RE.test(from) || from.includes("@"))) {
+      inputFrom.setAttribute("aria-invalid", "true");
+      inputFrom.setAttribute("aria-describedby", "maker-status");
+      makerStatus.textContent = "! Author name cannot include links or emails when sending by email.";
+      makerStatus.className = "maker-status is-error";
+      inputFrom.focus();
+      return;
+    }
+    if (emailConfig.turnstileSiteKey && !turnstileToken) {
+      makerStatus.textContent = "! Complete the security check below before sending an email.";
+      makerStatus.className = "maker-status is-error";
+      return;
+    }
+  }
+
   const nextCard = { name, message, from, lang };
+  const apiPayload = recipientEmail
+    ? { ...nextCard, recipientEmail, website, ...(turnstileToken ? { turnstileToken } : {}) }
+    : nextCard;
+
   btnCreate.disabled = true;
-  btnCreate.textContent = "Saving...";
+  btnCreate.textContent = recipientEmail ? "Sending..." : "Saving...";
   makerStatus.textContent = "";
   makerStatus.className = "maker-status";
 
   let url = "";
   let usedShortLink = false;
+  let emailSent = null;
+  let emailError = "";
 
   try {
     const res = await fetch(API_BASE, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(nextCard)
+      body: JSON.stringify(apiPayload)
     });
     if (res.ok) {
       const data = await res.json();
@@ -809,10 +982,18 @@ makerForm.addEventListener("submit", async (e) => {
         url = `${window.location.origin}${window.location.pathname}?${data.id}`;
         window.history.replaceState(null, "", `?${data.id}`);
         usedShortLink = true;
+        if (recipientEmail) {
+          emailSent = data.emailSent === true;
+          emailError = typeof data.emailError === "string" ? data.emailError : "";
+        }
       }
     }
   } catch {
     // Fall back to compressed hash link when API is unreachable (e.g. local static server)
+  }
+
+  if (recipientEmail) {
+    resetTurnstile();
   }
 
   if (!url) {
@@ -835,12 +1016,34 @@ makerForm.addEventListener("submit", async (e) => {
   renderIdle();
 
   btnCreate.disabled = false;
-  btnCreate.textContent = "Create & Copy Link";
+  updateEmailUI();
 
-  if (usedShortLink) {
+  if (usedShortLink && recipientEmail) {
+    if (emailSent) {
+      const label = from ? "Email sent!" : "Anonymous email sent!";
+      showMakerResultView(
+        url,
+        copied ? `${label} Short link copied.` : `${label} Select the link below to copy.`
+      );
+    } else {
+      showMakerResultView(
+        url,
+        `Card saved${copied ? " & link copied" : ""}, but email failed: ${emailError || "could not send."}`,
+        true
+      );
+    }
+  } else if (usedShortLink) {
     showMakerResultView(
       url,
       copied ? "Short link copied! Send it to your loved one." : "Saved! Select the link below to copy."
+    );
+  } else if (recipientEmail) {
+    showMakerResultView(
+      url,
+      copied
+        ? "Server offline — email wasn't sent, copied full compressed link instead."
+        : "Server offline — email wasn't sent, copy the full compressed link below.",
+      true
     );
   } else {
     showMakerResultView(
@@ -874,4 +1077,5 @@ window.addEventListener("popstate", applyLocationCard);
 window.addEventListener("resize", updateScrollableFade);
 
 // Boot
+fetchEmailConfig();
 applyLocationCard();

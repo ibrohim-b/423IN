@@ -838,6 +838,42 @@ select:focus-visible {
   white-space: nowrap;
 }
 
+.field-tag {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.field-tag.is-author {
+  color: var(--muted);
+}
+
+.field-hint {
+  margin: 0.1rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.turnstile-wrap {
+  min-height: 65px;
+  display: flex;
+  justify-content: flex-start;
+}
+
 .field input,
 .field textarea,
 .field select {
@@ -893,6 +929,10 @@ select:focus-visible {
 
 .maker-status.is-error {
   color: var(--red-text);
+}
+
+.maker-status.is-warning {
+  color: var(--orange);
 }
 
 .maker-submit,

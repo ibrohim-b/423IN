@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/new-year/styles.css" />
+  <link rel="stylesheet" href="/new-year/styles.css?v=2" />
 </head>
 <body>
   <main class="stage">
@@ -168,6 +168,22 @@
           <textarea id="input-message" rows="5" maxlength="4000" placeholder="Write your New Year 2027 message..." required></textarea>
         </div>
 
+        <div class="field">
+          <div class="field-label-row">
+            <label for="input-email">Send by email (optional)</label>
+            <span class="field-tag" id="email-mode-tag">Anonymous</span>
+          </div>
+          <input id="input-email" type="email" maxlength="254" placeholder="friend@example.com" autocomplete="off" inputmode="email" />
+          <p class="field-hint" id="email-hint">Leave "From" blank to send anonymously — your own email is never asked or stored.</p>
+        </div>
+
+        <div class="hp-field" aria-hidden="true">
+          <label for="input-website">Website</label>
+          <input id="input-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div id="turnstile-wrap" class="turnstile-wrap" hidden></div>
+
         <p class="maker-status" id="maker-status" role="status" aria-live="polite"></p>
 
         <button type="submit" class="maker-submit" id="btn-create">Create &amp; Copy Link</button>
@@ -205,6 +221,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="/new-year/app.js"></script>
+  <script type="module" src="/new-year/app.js?v=2"></script>
 </body>
 </html>

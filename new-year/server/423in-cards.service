@@ -8,7 +8,11 @@ User=ubuntu
 Environment=HOST=127.0.0.1
 Environment=PORT=8787
 Environment=DATA_DIR=/var/lib/423in-cards/cards
+Environment=DB_PATH=/var/lib/423in-cards/cards.db
 Environment=MAX_CARDS=5000
+Environment=PUBLIC_BASE_URL=https://423in.club/new-year
+Environment=ALLOWED_ORIGINS=https://423in.club,https://www.423in.club
+EnvironmentFile=-/etc/423in-cards.env
 ExecStart=/usr/bin/python3 /var/www/423in.club/new-year/server/server.py
 Restart=on-failure
 RestartSec=3
